@@ -1,0 +1,6 @@
+{
+  "name": "Uzhavan Profit Meter",
+  "description": "Bilingual Tamil and English farm profit calculator helping farmers estimate crop costs, revenue, break-even price, and net profit offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

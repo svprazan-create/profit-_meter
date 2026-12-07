@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ta">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>உழவன் லாப மீட்டர் | Uzhavan Profit Meter</title>
+    <meta
+      name="description"
+      content="Bilingual Tamil and English farm profit calculator helping farmers estimate crop costs, revenue, break-even price, and net profit offline."
+    />
+    <meta property="og:title" content="உழவன் லாப மீட்டர் | Uzhavan Profit Meter" />
+    <meta
+      property="og:description"
+      content="Know your profit before you sow. Simple Tamil & English crop profit calculator for farmers."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#2E7D32" />
+
+    <!-- Google Fonts: Noto Sans Tamil & Poppins (gracefully falls back offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#crop-gallery" data-i18n="skipToCrops">
+      பயிர் தேர்வுக்குச் செல்லவும்
+    </a>
+
+    <!-- 1. STICKY HEADER -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Uzhavan Profit Meter">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+              <circle cx="20" cy="20" r="19" fill="#E8F5E9" stroke="#F9A825" stroke-width="2" />
+              <path
+                d="M9 24a11 11 0 0 1 22 0"
+                stroke="#2E7D32"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20 24l6-9"
+                stroke="#6D4C41"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <circle cx="20" cy="24" r="3" fill="#F9A825" />
+              <path
+                d="M20 12c0-3 2.5-5 5.5-5 0 3-2.5 5-5.5 5z"
+                fill="#2E7D32"
+              />
+            </svg>
+          </span>
+          <span class="brand-name" data-i18n="appName">உழவன் லாப மீட்டர்</span>
+        </a>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="voice-toggle"
+            class="voice-toggle-btn active"
+            aria-pressed="true"
+            aria-label="Toggle touch voice guidance"
+          >
+            <span id="voice-toggle-icon" aria-hidden="true">🔊</span>
+            <span id="voice-toggle-label">குரல்</span>
+          </button>
+
+          <button
+            type="button"
+            id="lang-toggle"
+            class="lang-toggle-btn"
+            aria-label="Switch language between Tamil and English"
+          >
+            <span aria-hidden="true">🌐</span>
+            <span id="lang-toggle-label">English</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 2. HERO SECTION -->
+      <section class="hero-section" aria-labelledby="hero-title">
+        <!-- Rich offline vector farm scenery backdrop -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" class="hero-svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1B5E20" />
+                <stop offset="55%" stop-color="#2E7D32" />
+                <stop offset="100%" stop-color="#558B2F" />
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="78%" cy="28%" r="36%">
+                <stop offset="0%" stop-color="#F9A825" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#F9A825" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="520" fill="url(#skyGrad)" />
+            <rect width="1440" height="520" fill="url(#sunGlow)" />
+            <circle cx="1120" cy="130" r="64" fill="#F9A825" opacity="0.88" />
+            <path
+              d="M0 350 Q360 270 720 330 T1440 310 L1440 520 L0 520 Z"
+              fill="#33691E"
+              opacity="0.7"
+            />
+            <path
+              d="M0 400 Q420 330 860 390 T1440 370 L1440 520 L0 520 Z"
+              fill="#1B5E20"
+              opacity="0.85"
+            />
+            <path
+              d="M0 455 Q340 420 740 455 T1440 440 L1440 520 L0 520 Z"
+              fill="#4E342E"
+              opacity="0.65"
+            />
+          </svg>
+        </div>
+
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <p class="hero-kicker" data-i18n="heroKicker">
+            🌾 விவசாயிகளுக்கான எளிய செலவு &amp; லாபக் கணக்கீடு
+          </p>
+          <h1 id="hero-title" class="hero-title" data-i18n="heroHeadline">
+            விதைக்கும் முன்பே உங்கள் லாபத்தை அறியுங்கள்
+          </h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            பயிரைத் தேர்ந்தெடுத்து, செலவுகளையும் எதிர்பார்க்கும் மகசூலையும் உள்ளிட்டு உடனடியாக லாபம் அல்லது நஷ்டத்தை அறியுங்கள்.
+          </p>
+          <div class="hero-actions">
+            <a href="#crop-gallery" id="start-calc-btn" class="btn btn-primary btn-hero">
+              <span aria-hidden="true">🧮</span>
+              <span data-i18n="startCalculating">கணக்கிடத் தொடங்குங்கள்</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CROP GALLERY -->
+      <section id="crop-gallery" class="section crop-section" aria-labelledby="crop-gallery-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="crop-gallery-title" class="section-title" data-i18n="cropGalleryTitle">
+              🌱 உங்கள் பயிரைத் தேர்ந்தெடுக்கவும்
+            </h2>
+            <p class="section-subtitle" data-i18n="cropGallerySubtitle">
+              கணக்கீட்டைத் தொடங்க கீழே உள்ள பயிர் அட்டையைத் தட்டவும்
+            </p>
+          </div>
+
+          <div class="gallery-controls">
+            <div class="search-box">
+              <label for="crop-search" class="visually-hidden" data-i18n="searchLabel">
+                பயிர் தேடல்
+              </label>
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="search"
+                id="crop-search"
+                class="search-input"
+                placeholder="பயிர் பெயரைத் தேடுங்கள் (எ.கா: நெல், Paddy)..."
+                data-i18n-placeholder="searchPlaceholder"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                hidden
+                aria-label="Clear search"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div class="category-filters" role="group" aria-label="Crop categories" id="category-filters">
+              <button type="button" class="filter-btn active" data-category="all">
+                <span aria-hidden="true">🌿</span>
+                <span data-i18n="catAll">அனைத்தும்</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="cereals">
+                <span aria-hidden="true">🌾</span>
+                <span data-i18n="catCereals">தானியங்கள்</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="vegetables">
+                <span aria-hidden="true">🍅</span>
+                <span data-i18n="catVegetables">காய்கறிகள்</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="fruits">
+                <span aria-hidden="true">🍌</span>
+                <span data-i18n="catFruits">பழங்கள்</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="cash">
+                <span aria-hidden="true">💰</span>
+                <span data-i18n="catCash">பணப்பயிர்கள்</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="pulses">
+                <span aria-hidden="true">🫘</span>
+                <span data-i18n="catPulses">பயறு வகைகள்</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="crop-grid" class="crop-grid" aria-live="polite"></div>
+
+          <div id="crop-empty" class="empty-state card" hidden>
+            <p class="empty-emoji" aria-hidden="true">🌾</p>
+            <p class="empty-text" data-i18n="noCropsFound">
+              உங்கள் தேடலுக்குப் பொருந்தும் பயிர் இல்லை.
+            </p>
+            <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+              <span data-i18n="showAllCrops">அனைத்து பயிர்களையும் காட்டு</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROFIT CALCULATOR -->
+      <section
+        id="calculator-section"
+        class="section calculator-section"
+        aria-labelledby="calculator-title"
+        hidden
+      >
+        <div class="container">
+          <div class="card calculator-card">
+            <!-- Selected Crop Banner -->
+            <div class="selected-crop-banner">
+              <div class="selected-crop-media" id="selected-crop-media">
+                <img
+                  id="selected-crop-img"
+                  alt=""
+                  onerror="if (this.getAttribute('src')) { this.hidden = true; document.getElementById('selected-crop-fallback').hidden = false; }"
+                />
+                <div id="selected-crop-fallback" class="selected-crop-fallback" hidden>
+                  <span id="selected-crop-emoji" aria-hidden="true">🌾</span>
+                </div>
+              </div>
+
+              <div class="selected-crop-info">
+                <p class="selected-kicker" data-i18n="selectedCropLabel">தேர்ந்தெடுக்கப்பட்ட பயிர்</p>
+                <h2 id="calculator-title" class="selected-crop-heading">
+                  <span id="selected-crop-name">நெல் / Paddy</span>
+                </h2>
+                <p class="selected-crop-sub" id="selected-crop-sub">
+                  மாதிரி மதிப்புகள் முன்பே நிரப்பப்பட்டுள்ளன — உங்கள் அளவுகளுக்கு ஏற்ப மாற்றலாம்.
+                </p>
+              </div>
+
+              <button type="button" id="change-crop-btn" class="btn btn-outline">
+                <span aria-hidden="true">🔄</span>
+                <span data-i18n="changeCrop">பயிரை மாற்று</span>
+              </button>
+            </div>
+
+            <form id="profit-form" novalidate>
+              <div class="form-group-block">
+                <h3 class="form-block-title" data-i18n="landYieldHeading">
+                  🌱 நிலம் மற்றும் எதிர்பார்க்கும் மகசூல்
+                </h3>
+
+                <div class="input-grid">
+                  <div class="field">
+                    <label for="landArea">
+                      <span aria-hidden="true">🌱</span>
+                      <span data-i18n="labelLandArea">நிலத்தின் பரப்பளவு (ஏக்கர்)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="landArea"
+                      name="landArea"
+                      min="0"
+                      step="0.25"
+                      inputmode="decimal"
+                      placeholder="1"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="expectedYield">
+                      <span aria-hidden="true">⚖️</span>
+                      <span data-i18n="labelExpectedYield">எதிர்பார்க்கும் மகசூல் (ஒரு ஏக்கருக்கு)</span>
+                    </label>
+                    <div class="yield-combo">
+                      <input
+                        type="number"
+                        id="expectedYield"
+                        name="expectedYield"
+                        min="0"
+                        step="any"
+                        inputmode="decimal"
+                        placeholder="0"
+                      />
+                      <select id="yieldUnit" name="yieldUnit" aria-label="Yield unit">
+                        <option value="kg" data-i18n="unitKg">கிலோ (kg)</option>
+                        <option value="quintal" data-i18n="unitQuintal">குவிண்டால் (Quintal)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="sellingPrice">
+                      <span aria-hidden="true">💰</span>
+                      <span id="selling-price-label-text">விற்பனை விலை (₹ / கிலோ)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="sellingPrice"
+                      name="sellingPrice"
+                      min="0"
+                      step="any"
+                      inputmode="decimal"
+                      placeholder="0"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group-block">
+                <h3 class="form-block-title" data-i18n="expensesHeading">
+                  🧾 சாகுபடி செலவுகள் (மொத்த நிலத்திற்கு ₹)
+                </h3>
+
+                <div class="input-grid">
+                  <div class="field">
+                    <label for="seedCost">
+                      <span aria-hidden="true">🌾</span>
+                      <span data-i18n="labelSeedCost">விதை செலவு (₹)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="seedCost"
+                      name="seedCost"
+                      min="0"
+                      step="any"
+                      inputmode="numeric"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="fertilizerCost">
+                      <span aria-hidden="true">🧪</span>
+                      <span data-i18n="labelFertilizerCost">உரம் செலவு (₹)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="fertilizerCost"
+                      name="fertilizerCost"
+                      min="0"
+                      step="any"
+                      inputmode="numeric"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="pesticideCost">
+                      <span aria-hidden="true">🛡️</span>
+                      <span data-i18n="labelPesticideCost">பூச்சிக்கொல்லி செலவு (₹)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="pesticideCost"
+                      name="pesticideCost"
+                      min="0"
+                      step="any"
+                      inputmode="numeric"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="labourCost">
+                      <span aria-hidden="true">👷</span>
+                      <span data-i18n="labelLabourCost">கூலி ஆட்கள் செலவு (₹)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="labourCost"
+                      name="labourCost"
+                      min="0"
+                      step="any"
+                      inputmode="numeric"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="irrigationCost">
+                      <span aria-hidden="true">💧</span>
+                      <span data-i18n="labelIrrigationCost">நீர்ப்பாசன செலவு (₹)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="irrigationCost"
+                      name="irrigationCost"
+                      min="0"
+                      step="any"
+                      inputmode="numeric"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="machineryCost">
+                      <span aria-hidden="true">🚜</span>
+                      <span data-i18n="labelMachineryCost">டிராக்டர் / இயந்திர செலவு (₹)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="machineryCost"
+                      name="machineryCost"
+                      min="0"
+                      step="any"
+                      inputmode="numeric"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="otherCost">
+                      <span aria-hidden="true">📦</span>
+                      <span data-i18n="labelOtherCost">மற்ற செலவுகள் (₹)</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="otherCost"
+                      name="otherCost"
+                      min="0"
+                      step="any"
+                      inputmode="numeric"
+                      placeholder="0"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div id="form-error" class="form-error" role="alert" hidden></div>
+
+              <div class="form-actions">
+                <button type="submit" id="calculate-btn" class="btn btn-primary btn-large">
+                  <span aria-hidden="true">📊</span>
+                  <span data-i18n="calculateProfit">லாபத்தைக் கணக்கிடு</span>
+                </button>
+                <button type="button" id="load-sample-btn" class="btn btn-secondary btn-large">
+                  <span aria-hidden="true">📋</span>
+                  <span data-i18n="loadSample">மாதிரி மதிப்புகள்</span>
+                </button>
+                <button type="button" id="reset-btn" class="btn btn-outline btn-large">
+                  <span aria-hidden="true">🔄</span>
+                  <span data-i18n="resetBtn">மீட்டமை</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. RESULT SECTION & 6. WHAT-IF SLIDER & 7. SAVE/SHARE -->
+      <section
+        id="result-section"
+        class="section result-section"
+        aria-labelledby="result-heading"
+        hidden
+      >
+        <div class="container">
+          <!-- Print Header (visible only when printing) -->
+          <div class="print-only-header">
+            <h1 data-i18n="appName">உழவன் லாப மீட்டர்</h1>
+            <p id="print-crop-summary"></p>
+          </div>
+
+          <div class="section-header">
+            <h2 id="result-heading" class="section-title" data-i18n="resultTitle">
+              📊 உங்கள் லாப கணக்கீடு முடிவு
+            </h2>
+          </div>
+
+          <!-- Verdict Banner -->
+          <div id="verdict-banner" class="verdict-banner verdict-profit" role="status">
+            <span id="verdict-icon" class="verdict-icon" aria-hidden="true">🎉</span>
+            <p id="verdict-text" class="verdict-text">நல்ல லாபம்! 🎉</p>
+          </div>
+
+          <!-- Meter + KPI Summary -->
+          <div class="results-top-grid">
+            <!-- Big Color-coded Profit Meter -->
+            <div class="card meter-card">
+              <h3 class="card-heading" data-i18n="profitMeterTitle">⏱️ லாப மீட்டர்</h3>
+
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 320 190" class="gauge-svg" role="img" aria-labelledby="gauge-aria-title">
+                  <title id="gauge-aria-title">Profit Meter Gauge</title>
+                  <!-- Track background -->
+                  <path
+                    d="M 30 160 A 130 130 0 0 1 290 160"
+                    fill="none"
+                    stroke="#EFEBE9"
+                    stroke-width="26"
+                    stroke-linecap="round"
+                  />
+                  <!-- Loss Zone (Red: left 180deg to 105deg) -->
+                  <path
+                    d="M 30 160 A 130 130 0 0 1 126.35 34.45"
+                    fill="none"
+                    stroke="#D32F2F"
+                    stroke-width="24"
+                    stroke-linecap="butt"
+                  />
+                  <!-- Break-even Zone (Yellow: 105deg to 75deg) -->
+                  <path
+                    d="M 126.35 34.45 A 130 130 0 0 1 193.65 34.45"
+                    fill="none"
+                    stroke="#F9A825"
+                    stroke-width="24"
+                    stroke-linecap="butt"
+                  />
+                  <!-- Profit Zone (Green: 75deg to 0deg) -->
+                  <path
+                    d="M 193.65 34.45 A 130 130 0 0 1 290 160"
+                    fill="none"
+                    stroke="#2E7D32"
+                    stroke-width="24"
+                    stroke-linecap="butt"
+                  />
+
+                  <!-- Labels around arc -->
+                  <text x="34" y="182" class="gauge-arc-label gauge-label-loss" data-i18n="gaugeLoss">
+                    நஷ்டம்
+                  </text>
+                  <text x="160" y="18" text-anchor="middle" class="gauge-arc-label gauge-label-even" data-i18n="gaugeBreakEven">
+                    சமநிலை
+                  </text>
+                  <text x="286" y="182" text-anchor="end" class="gauge-arc-label gauge-label-profit" data-i18n="gaugeProfit">
+                    லாபம்
+                  </text>
+
+                  <!-- Animated Needle -->
+                  <g id="gauge-needle" class="gauge-needle" transform="rotate(0 160 160)">
+                    <polygon points="154,160 160,44 166,160" fill="#3E2723" />
+                    <circle cx="160" cy="160" r="12" fill="#6D4C41" stroke="#FFF8E1" stroke-width="3" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="meter-readout">
+                <p class="meter-readout-label" id="meter-status-label">நிகர லாபம்</p>
+                <p class="meter-readout-value tabular-nums" id="gauge-net-profit">₹0</p>
+              </div>
+            </div>
+
+            <!-- 6 Key Metric Cards -->
+            <div class="metrics-grid">
+              <div class="card metric-card">
+                <p class="metric-label">
+                  <span aria-hidden="true">💸</span>
+                  <span data-i18n="metricTotalCost">மொத்த செலவு</span>
+                </p>
+                <p class="metric-value tabular-nums" id="res-total-cost">₹0</p>
+              </div>
+
+              <div class="card metric-card">
+                <p class="metric-label">
+                  <span aria-hidden="true">🌾</span>
+                  <span data-i18n="metricTotalRevenue">மொத்த வருமானம்</span>
+                </p>
+                <p class="metric-value tabular-nums" id="res-total-revenue">₹0</p>
+              </div>
+
+              <div class="card metric-card metric-highlight" id="metric-net-card">
+                <p class="metric-label">
+                  <span aria-hidden="true">📈</span>
+                  <span data-i18n="metricNetProfit">நிகர லாபம் / நஷ்டம்</span>
+                </p>
+                <p class="metric-value tabular-nums" id="res-net-profit">₹0</p>
+              </div>
+
+              <div class="card metric-card">
+                <p class="metric-label">
+                  <span aria-hidden="true">📐</span>
+                  <span data-i18n="metricProfitPerAcre">ஒரு ஏக்கர் லாபம்</span>
+                </p>
+                <p class="metric-value tabular-nums" id="res-profit-acre">₹0</p>
+              </div>
+
+              <div class="card metric-card">
+                <p class="metric-label">
+                  <span aria-hidden="true">📊</span>
+                  <span data-i18n="metricRoi">லாப சதவீதம் (ROI)</span>
+                </p>
+                <p class="metric-value tabular-nums" id="res-roi">0%</p>
+              </div>
+
+              <div class="card metric-card">
+                <p class="metric-label">
+                  <span aria-hidden="true">⚖️</span>
+                  <span data-i18n="metricBreakEven">சமநிலை விலை</span>
+                </p>
+                <p class="metric-value tabular-nums" id="res-breakeven">₹0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. WHAT-IF SELLING PRICE SLIDER -->
+          <div class="card whatif-card" id="what-if-card">
+            <div class="whatif-header">
+              <div>
+                <h3 class="card-heading" data-i18n="whatIfTitle">
+                  🎚️ விலை மாறினால் என்ன ஆகும்? ("What If?")
+                </h3>
+                <p class="whatif-subtitle" data-i18n="whatIfSubtitle">
+                  விற்பனை விலையை நகர்த்தி உங்கள் லாபம் எவ்வாறு மாறுகிறது என்பதை நேரடியாகப் பாருங்கள்
+                </p>
+              </div>
+              <div class="whatif-price-badge tabular-nums" id="whatif-price-display">₹0 / kg</div>
+            </div>
+
+            <div class="whatif-slider-row">
+              <button
+                type="button"
+                id="whatif-minus"
+                class="btn btn-outline step-btn"
+                aria-label="Decrease simulated selling price"
+              >
+                −
+              </button>
+              <input
+                type="range"
+                id="whatif-slider"
+                class="whatif-slider"
+                min="1"
+                max="100"
+                step="1"
+                aria-label="Simulated selling price"
+              />
+              <button
+                type="button"
+                id="whatif-plus"
+                class="btn btn-outline step-btn"
+                aria-label="Increase simulated selling price"
+              >
+                +
+              </button>
+            </div>
+
+            <div class="whatif-range-labels tabular-nums">
+              <span id="whatif-min-label">₹0</span>
+              <span id="whatif-diff-label" class="whatif-diff-text"></span>
+              <span id="whatif-max-label">₹0</span>
+            </div>
+          </div>
+
+          <!-- Cost Breakdown Chart -->
+          <div class="card chart-card">
+            <h3 class="card-heading" data-i18n="costBreakdownTitle">
+              🥧 செலவு விவர வரைபடம்
+            </h3>
+
+            <div class="chart-layout">
+              <div class="chart-canvas-wrap">
+                <canvas
+                  id="cost-chart"
+                  width="280"
+                  height="280"
+                  aria-label="Cost breakdown pie chart"
+                ></canvas>
+              </div>
+              <div id="cost-legend" class="cost-legend"></div>
+            </div>
+          </div>
+
+          <!-- 7. SAVE AND SHARE ACTIONS -->
+          <div class="save-share-bar no-print">
+            <button type="button" id="save-calc-btn" class="btn btn-primary btn-large">
+              <span aria-hidden="true">💾</span>
+              <span data-i18n="saveCalculation">இந்தக் கணக்கீட்டைச் சேமி</span>
+            </button>
+
+            <button type="button" id="print-btn" class="btn btn-secondary btn-large">
+              <span aria-hidden="true">🖨️</span>
+              <span data-i18n="printPdf">அச்சிடு / PDF</span>
+            </button>
+
+            <a
+              id="whatsapp-share-btn"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-large"
+            >
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="shareWhatsapp">WhatsApp-ல் பகிர்</span>
+            </a>
+          </div>
+
+          <div id="save-toast" class="save-toast" role="status" hidden>
+            <span aria-hidden="true">✅</span>
+            <span data-i18n="savedSuccess">கணக்கீடு வெற்றிகரமாக சேமிக்கப்பட்டது!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FARMING TIPS SECTION -->
+      <section id="tips-section" class="section tips-section" aria-labelledby="tips-title" hidden>
+        <div class="container">
+          <div class="card tips-card">
+            <h2 id="tips-title" class="section-title" data-i18n="tipsTitle">
+              💡 இந்தப் பயிருக்கான முக்கிய விவசாய குறிப்புகள்
+            </h2>
+            <div id="tips-grid" class="tips-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAST CALCULATIONS HISTORY -->
+      <section id="history-section" class="section history-section no-print" aria-labelledby="history-title">
+        <div class="container">
+          <div class="card history-card">
+            <div class="history-header">
+              <h2 id="history-title" class="section-title" data-i18n="historyTitle">
+                🗂️ சேமிக்கப்பட்ட கணக்கீடுகள்
+              </h2>
+              <button type="button" id="clear-history-btn" class="btn btn-outline btn-sm" hidden>
+                <span aria-hidden="true">🗑️</span>
+                <span data-i18n="clearAll">அனைத்தையும் அழி</span>
+              </button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer class="site-footer no-print">
+      <div class="container footer-inner">
+        <p class="footer-brand" data-i18n="footerTitle">
+          🌾 உழவன் லாப மீட்டர் — விவசாயிகளுக்காக உருவாக்கப்பட்டது
+        </p>
+        <p class="footer-note" data-i18n="footerNote">
+          இணையம் இல்லாமலும் செயல்படும் · உங்கள் தரவு உங்கள் மொபைலில் மட்டுமே பாதுகாப்பாக சேமிக்கப்படும்
+        </p>
+        <p class="footer-contact" data-i18n="footerContact">
+          உதவி மற்றும் ஆலோசனைகளுக்கு: உழவர் உதவி மையம் · வேளாண்மைத் தகவல் பிரிவு
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
