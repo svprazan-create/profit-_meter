@@ -55,6 +55,90 @@
       catFruits: "பழங்கள்",
       catCash: "பணப்பயிர்கள்",
       catPulses: "பயறு வகைகள்",
+      catOther: "மற்றவை",
+      moduleCrop: "பயிர் லாபக் கணக்கீடு",
+      moduleFencing: "வேலி செலவுக் கணக்கீடு",
+      moduleSolar: "சூரிய சக்தி கணக்கீடு",
+      solarCalcLabel: "வேளாண் சூரிய சக்தி கணக்கீடு",
+      solarCalcTitle: "சூரிய மின் தகடு செலவு மற்றும் சேமிப்பு",
+      solarCalcDesc: "சூரிய சக்தி அமைப்பு, அரசு மானியம் (PM-KUSUM) மற்றும் மின்சார சேமிப்பைக் கணக்கிடுங்கள்.",
+      solarInfoTitle: "☀️ 1. சூரிய மின் தகடு விவரங்கள்",
+      sCapacityKwLabel: "சூரிய அமைப்பு திறன் (kW)",
+      sPanelWattageLabel: "ஒரு தகடு திறன் (Watts)",
+      sNumPanelsLabel: "தேவையான தகடுகள் எண்ணிக்கை",
+      sSunlightHoursLabel: "தினசரி சராசரி சூரிய ஒளி (மணி)",
+      sEfficiencyLabel: "தகடு செயல்திறன் (%)",
+      sDailyGenKwhLabel: "தினசரி மின் உற்பத்தி (kWh)",
+      solarExpTitle: "💸 2. உபகரணங்கள் மற்றும் நிறுவல் செலவுகள் (₹)",
+      sPanelCostLabel: "சூரிய தகடுகள் செலவு (₹)",
+      sInverterCostLabel: "இன்வெர்ட்டர் செலவு (₹)",
+      sBatteryCostLabel: "பேட்டரி செலவு (₹)",
+      sMountingCostLabel: "ஸ்டாண்ட் / கட்டமைப்பு செலவு (₹)",
+      sWiringCostLabel: "வயரிங் & உதிரிபாகங்கள் (₹)",
+      sInstallCostLabel: "நிறுவல் & கூலி செலவு (₹)",
+      sTransportCostLabel: "போக்குவரத்து செலவு (₹)",
+      sOtherCostLabel: "மற்ற செலவுகள் (₹)",
+      solarSubsidyTitle: "🏛️ 3. அரசு மானிய விவரங்கள்",
+      sSubsidyEligibleLabel: "மானியத் தகுதி (Subsidy Eligibility)",
+      yesOption: "ஆம் (Yes)",
+      noOption: "இல்லை (No)",
+      sSubsidyPctLabel: "மானிய சதவீதம் (%)",
+      solarResultTitle: "📊 சூரிய சக்தி கணக்கீடு & சேமிப்பு முடிவுகள்",
+      sTotalCostLabel: "மொத்த சூரிய அமைப்பு செலவு",
+      sSubsidyAmtLabel: "அரசு மானியத் தொகை",
+      sFinalCostLabel: "மானியத்திற்குப் பின் இறுதி செலவு",
+      sDailyProdLabel: "தினசரி மின் உற்பத்தி",
+      sMonthlyProdLabel: "மாதாந்திர மின் உற்பத்தி",
+      sAnnualSavingsLabel: "ஆண்டு மின்சார சேமிப்பு",
+      sPaybackLabel: "முதலீடு திரும்பப் பெறும் காலம்",
+      sBreakdownTitle: "செலவு & உற்பத்தி விவரம்",
+      solarAssumptionNote: "* கணக்கீடு: சராசரி மின் கட்டணம் ₹7 / kWh எனக் கொண்டு மாதாந்திர மற்றும் ஆண்டு சேமிப்பு கணக்கிடப்படுகிறது.",
+      printReportBtn: "அறிக்கையை அச்சிடு",
+      fencingGalleryTitle: "🚧 வேலி வகையைத் தேர்ந்தெடுக்கவும்",
+      fencingGallerySubtitle: "உங்கள் நிலம் அல்லது தோட்டத்திற்கு ஏற்ற வேலி வகையைத் தேர்ந்தெடுத்து செலவைக் கணக்கிடுங்கள்",
+      selectedFencingLabel: "தேர்ந்தெடுக்கப்பட்ட வேலி",
+      changeFencing: "வேலி மாற்று",
+      fencingReqTitle: "📐 A. நில அளவு மற்றும் வேலி தேவைகள்",
+      fLandAreaLabel: "நில அளவு (ஏக்கர்)",
+      fBoundaryLengthLabel: "எல்லை நீளம் (மீட்டர்)",
+      fHeightLabel: "வேலி உயரம் (அடி)",
+      fSidesLabel: "பக்கங்களின் எண்ணிக்கை",
+      fPostSpacingLabel: "கம்பம் இடைவெளி (மீட்டர்)",
+      fPostsLabel: "தாங்கு கம்பங்கள் எண்ணிக்கை",
+      fStrandsLabel: "கம்பி வரிசைகள் எண்ணிக்கை",
+      fGatesLabel: "கேட்டுகள் எண்ணிக்கை",
+      fGateWidthLabel: "கேட் அகலம் (அடி)",
+      fencingMatTitle: "🧱 B. வேலி பொருட்கள் விவரம்",
+      fencingExpTitle: "💸 C. வேலி செலவுகள் (₹)",
+      fMainMaterialCostLabel: "முக்கிய பொருள் செலவு (₹)",
+      fPostCostLabel: "தாங்கு கம்பம் செலவு (₹)",
+      fWireMeshCostLabel: "கம்பி / வலை செலவு (₹)",
+      fSolarCostLabel: "சூரிய சக்தி உபகரண செலவு (₹)",
+      fGateCostLabel: "கேட் செலவு (₹)",
+      fLabourCostLabel: "கூலி செலவு (₹)",
+      fTransportCostLabel: "போக்குவரத்து செலவு (₹)",
+      fInstallCostLabel: "நிறுவல் செலவு (₹)",
+      fOtherCostLabel: "மற்ற செலவுகள் (₹)",
+      calculateFencing: "வேலி செலவைக் கணக்கிடு",
+      fencingResultTitle: "📊 வேலி செலவு சுருக்கம்",
+      fTotalCostLabel: "மொத்த வேலி செலவு",
+      fCostPerMeterLabel: "ஒரு மீட்டருக்கான செலவு",
+      fCostPerAcreLabel: "ஒரு ஏக்கருக்கான செலவு",
+      fBreakdownTitle: "செலவு விவரம்",
+      fFarmerDetailsTitle: "விவசாயி விவரம் (விருப்பத்திற்குரியது - PDF அறிக்கைக்கு)",
+      fFarmerNameLabel: "விவசாயி பெயர்",
+      fFarmerVillageLabel: "கிராமம் / ஊர்",
+      saveCalcBtn: "கணக்கீட்டை சேமி",
+      downloadPdfBtn: "PDF அறிக்கை பதிவிறக்கு",
+      fCompareTitle: "⚖️ 8 வேலி வகைகளின் செலவு ஒப்பீடு",
+      fCompareSubtitle: "தற்போதைய எல்லை நீளம் மற்றும் நில அளவிற்கு ஏற்ப அனைத்து வேலி வகைகளின் மதிப்பீட்டு செலவு",
+      fColType: "வேலி வகை",
+      fColMaterial: "பொருள் செலவு",
+      fColLabour: "கூலி செலவு",
+      fColInstall: "நிறுவல் செலவு",
+      fColTotal: "மொத்த மதிப்பீடு",
+      fColPerMeter: "மீட்டர் செலவு",
+      fHistoryTitle: "🗂️ சேமிக்கப்பட்ட வேலி கணக்கீடுகள்",
       selectCrop: "தேர்ந்தெடு",
       selectedCropBtn: "✓ தேர்ந்தெடுக்கப்பட்டது",
       noCropsFound: "உங்கள் தேடலுக்குப் பொருந்தும் பயிர் இல்லை.",
@@ -166,6 +250,90 @@
       catFruits: "Fruits",
       catCash: "Cash Crops",
       catPulses: "Pulses",
+      catOther: "Other",
+      moduleCrop: "Crop Profit Calculator",
+      moduleFencing: "Fencing Cost Calculator",
+      moduleSolar: "Solar Panel Calculator",
+      solarCalcLabel: "Agricultural Solar Calculator",
+      solarCalcTitle: "Solar Panel Cost & Savings",
+      solarCalcDesc: "Estimate solar system cost, government subsidy (PM-KUSUM), and electricity savings.",
+      solarInfoTitle: "☀️ 1. Solar Panel Information",
+      sCapacityKwLabel: "Solar System Capacity (kW)",
+      sPanelWattageLabel: "Individual Solar Panel Wattage (W)",
+      sNumPanelsLabel: "Number of Solar Panels",
+      sSunlightHoursLabel: "Average Daily Sunlight Hours",
+      sEfficiencyLabel: "Solar Panel Efficiency (%)",
+      sDailyGenKwhLabel: "Expected Daily Power Generation (kWh)",
+      solarExpTitle: "💸 2. Equipment & Installation Expenses (₹)",
+      sPanelCostLabel: "Solar Panel Cost (₹)",
+      sInverterCostLabel: "Solar Inverter Cost (₹)",
+      sBatteryCostLabel: "Battery Cost (₹)",
+      sMountingCostLabel: "Mounting Structure Cost (₹)",
+      sWiringCostLabel: "Wiring and Accessories Cost (₹)",
+      sInstallCostLabel: "Installation and Labour Cost (₹)",
+      sTransportCostLabel: "Transportation Cost (₹)",
+      sOtherCostLabel: "Other Expenses (₹)",
+      solarSubsidyTitle: "🏛️ 3. Subsidy Details",
+      sSubsidyEligibleLabel: "Subsidy Eligibility",
+      yesOption: "Yes",
+      noOption: "No",
+      sSubsidyPctLabel: "Subsidy Percentage (%)",
+      solarResultTitle: "📊 Solar System Cost & Savings Results",
+      sTotalCostLabel: "Total Solar System Cost",
+      sSubsidyAmtLabel: "Subsidy Amount",
+      sFinalCostLabel: "Final Cost After Subsidy",
+      sDailyProdLabel: "Daily Energy Production",
+      sMonthlyProdLabel: "Monthly Energy Production",
+      sAnnualSavingsLabel: "Annual Savings",
+      sPaybackLabel: "Payback Period",
+      sBreakdownTitle: "Expense & Generation Breakdown",
+      solarAssumptionNote: "* Assumption: Monthly & annual savings are estimated at an average electricity tariff of ₹7 / kWh.",
+      printReportBtn: "Print Report",
+      fencingGalleryTitle: "🚧 Select Fencing Type",
+      fencingGallerySubtitle: "Choose the fencing type suited for your farm or garden to estimate installation costs",
+      selectedFencingLabel: "Selected Fencing",
+      changeFencing: "Change Fencing",
+      fencingReqTitle: "📐 A. Land Area & Fencing Requirements",
+      fLandAreaLabel: "Land Area (Acres)",
+      fBoundaryLengthLabel: "Boundary Length (Meters)",
+      fHeightLabel: "Fence Height (Feet)",
+      fSidesLabel: "Number of Sides",
+      fPostSpacingLabel: "Post Spacing (Meters)",
+      fPostsLabel: "Number of Supporting Posts",
+      fStrandsLabel: "Number of Wire Strands",
+      fGatesLabel: "Number of Gates",
+      fGateWidthLabel: "Gate Width (Feet)",
+      fencingMatTitle: "🧱 B. Fencing Material Details",
+      fencingExpTitle: "💸 C. Fencing Expenses (₹)",
+      fMainMaterialCostLabel: "Main Material Cost (₹)",
+      fPostCostLabel: "Supporting Post Cost (₹)",
+      fWireMeshCostLabel: "Wire / Mesh Cost (₹)",
+      fSolarCostLabel: "Solar Equipment Cost (₹)",
+      fGateCostLabel: "Gate Cost (₹)",
+      fLabourCostLabel: "Labour Cost (₹)",
+      fTransportCostLabel: "Transportation Cost (₹)",
+      fInstallCostLabel: "Installation Cost (₹)",
+      fOtherCostLabel: "Other Expenses (₹)",
+      calculateFencing: "Calculate Fencing Cost",
+      fencingResultTitle: "📊 Fencing Cost Summary",
+      fTotalCostLabel: "Overall Fencing Installation Cost",
+      fCostPerMeterLabel: "Cost Per Meter",
+      fCostPerAcreLabel: "Cost Per Acre",
+      fBreakdownTitle: "Expense Breakdown",
+      fFarmerDetailsTitle: "Farmer Details (Optional - for PDF Report)",
+      fFarmerNameLabel: "Farmer Name",
+      fFarmerVillageLabel: "Village / Location",
+      saveCalcBtn: "Save Calculation",
+      downloadPdfBtn: "Download PDF Report",
+      fCompareTitle: "⚖️ Cost Comparison of All 8 Fencing Types",
+      fCompareSubtitle: "Estimated cost across all fencing types for your current boundary length and land area",
+      fColType: "Fencing Type",
+      fColMaterial: "Material Cost",
+      fColLabour: "Labour Cost",
+      fColInstall: "Installation Cost",
+      fColTotal: "Total Estimated Cost",
+      fColPerMeter: "Cost Per Meter",
+      fHistoryTitle: "🗂️ Saved Fencing Calculations",
       selectCrop: "Select",
       selectedCropBtn: "✓ Selected",
       noCropsFound: "No crops matched your search.",
@@ -771,6 +939,108 @@
           "Maturing in 65–70 days, it fits well right after paddy harvest as a catch crop.",
           "Naturally fixes atmospheric nitrogen, lowering fertilizer needs for the next crop.",
           "Harvest promptly when 80% of pods turn dark to avoid pod shattering losses.",
+        ],
+      },
+    },
+    {
+      id: "other",
+      nameTa: "மற்ற பயிர்",
+      nameEn: "Other Crop",
+      category: "other",
+      image: "",
+      emoji: "🌱",
+      fallbackBg: "#E8F5E9",
+      sample: {
+        landArea: 1,
+        seedCost: 2000,
+        fertilizerCost: 3000,
+        pesticideCost: 1500,
+        labourCost: 6000,
+        irrigationCost: 1500,
+        machineryCost: 3000,
+        otherCost: 1000,
+        expectedYield: 1000,
+        yieldUnit: "kg",
+        sellingPrice: 30,
+      },
+      tips: {
+        ta: [
+          "உங்கள் பயிருக்கு ஏற்ப விதை, உரம் மற்றும் கூலிச் செலவுகளைத் துல்லியமாக உள்ளிடவும்.",
+          "மண் பரிசோதனை செய்து உர அளவைத் தீர்மானித்தால் தேவையற்ற செலவைக் குறைக்கலாம்.",
+          "சந்தை விலையை ஒப்பிட்டு சரியான நேரத்தில் விற்பனை செய்தால் லாபம் அதிகரிக்கும்.",
+        ],
+        en: [
+          "Enter your actual seed, fertilizer, and labour costs tailored to your crop.",
+          "Soil testing helps optimize fertilizer usage and reduce unnecessary input costs.",
+          "Compare local mandi prices before selling to maximize your net profit.",
+        ],
+      },
+    },
+    {
+      id: "fencing",
+      nameTa: "வேலி அமைத்தல்",
+      nameEn: "Fencing",
+      category: "other",
+      image: "images/fencing.jpg",
+      emoji: "🚧",
+      fallbackBg: "#EFEBE9",
+      sample: {
+        landArea: 1,
+        seedCost: 0,
+        fertilizerCost: 0,
+        pesticideCost: 0,
+        labourCost: 8000,
+        irrigationCost: 0,
+        machineryCost: 5000,
+        otherCost: 25000,
+        expectedYield: 1,
+        yieldUnit: "kg",
+        sellingPrice: 0,
+      },
+      tips: {
+        ta: [
+          "கம்பி வேலி அல்லது சூரிய மின் வேலி அமைப்பதன் மூலம் காட்டு விலங்குகள் மற்றும் கால்நடைகளிலிருந்து பயிர்களைப் பாதுகாக்கலாம்.",
+          "வேலித் தூண்களுக்கு கான்கிரீட் அல்லது கல் தூண்கள் பயன்படுத்தினால் நீண்ட காலம் உழைக்கும்.",
+          "அரசு மானியத் திட்டங்கள் உள்ளதா என வேளாண்மைத் துறையில் சரிபார்க்கவும்.",
+        ],
+        en: [
+          "Installing barbed wire or solar fencing protects crops from wild animals and stray cattle.",
+          "Use concrete or stone posts for longer durability and lower maintenance.",
+          "Check with the agriculture department for any available government subsidy schemes.",
+        ],
+      },
+    },
+    {
+      id: "solar-panel",
+      nameTa: "சூரிய மின் தகடு",
+      nameEn: "Solar Panel",
+      category: "other",
+      image: "images/solar-panel.jpg",
+      emoji: "☀️",
+      fallbackBg: "#FFF8E1",
+      sample: {
+        landArea: 1,
+        seedCost: 0,
+        fertilizerCost: 0,
+        pesticideCost: 0,
+        labourCost: 5000,
+        irrigationCost: 0,
+        machineryCost: 10000,
+        otherCost: 60000,
+        expectedYield: 1,
+        yieldUnit: "kg",
+        sellingPrice: 0,
+      },
+      tips: {
+        ta: [
+          "சூரிய சக்தி பம்புசெட் மூலம் மின்சாரம் மற்றும் டீசல் செலவைப் பெருமளவு குறைக்கலாம்.",
+          "PM-KUSUM போன்ற அரசு மானியத் திட்டங்களின் கீழ் 60% வரை மானியம் பெற வாய்ப்புள்ளது.",
+          "தகடுகளைத் தூசி இன்றி அவ்வப்போது சுத்தம் செய்தால் மின் உற்பத்தி திறன் குறையாது.",
+        ],
+        en: [
+          "Solar water pumps significantly reduce recurring electricity and diesel irrigation costs.",
+          "Check eligibility for government subsidies like PM-KUSUM (up to 60% subsidy).",
+          "Clean solar panels regularly to remove dust and maintain peak power output.",
         ],
       },
     },
@@ -1610,6 +1880,7 @@
       fruits: t("catFruits"),
       cash: t("catCash"),
       pulses: t("catPulses"),
+      other: t("catOther"),
     };
     return map[catKey] || catKey;
   }
@@ -1766,6 +2037,16 @@
   }
 
   function selectCrop(cropId) {
+    if (cropId === "fencing") {
+      switchModule("fencing");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (cropId === "solar-panel") {
+      switchModule("solar");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const crop = getCropById(cropId);
     if (!crop) return;
 
@@ -2649,11 +2930,1005 @@
   }
 
   /* ------------------------------------------------------------------------
+     12B. FENCING COST CALCULATOR MODULE
+     ------------------------------------------------------------------------ */
+  const STORAGE_FENCING_HISTORY_KEY = "uzhavan_fencing_history";
+
+  const FENCING_TYPES = [
+    {
+      id: "solar",
+      nameTa: "சூரிய மின் வேலி",
+      nameEn: "Solar Electric Fencing",
+      descTa: "காட்டு விலங்குகள் மற்றும் கால்நடைகளிலிருந்து பயிர்களைப் பாதுகாக்கும் சூரிய சக்தி மின் வேலி.",
+      descEn: "Solar-powered electric fence to protect crops from wild animals and stray cattle.",
+      image: "images/solar-panel.jpg",
+      emoji: "⚡",
+      hasStrands: true,
+      hasSolar: true,
+      perMeterRate: { material: 145, post: 75, wire: 45, solar: 95, labour: 55, install: 45 },
+      materialFields: [
+        { key: "solarPanelWatts", labelTa: "சூரிய தகடு திறன் (Watts)", labelEn: "Solar Panel Capacity (Watts)", type: "number", defaultVal: 100 },
+        { key: "batteryAh", labelTa: "பேட்டரி திறன் (Ah)", labelEn: "Battery Capacity (Ah)", type: "number", defaultVal: 40 },
+        { key: "energizerCap", labelTa: "எனர்ஜைசர் திறன் (Joule / Acres)", labelEn: "Energizer Capacity", type: "text", defaultVal: "5 Joule (up to 15 Acres)" },
+        { key: "solarAccessories", labelTa: "சூரிய உபகரணங்கள்", labelEn: "Solar Accessories", type: "text", defaultVal: "Insulators, Earthing Kit, Siren" },
+      ],
+      sample: {
+        landArea: 2, boundaryLength: 360, height: 5, sides: 4, postSpacing: 4, posts: 91, strands: 5, gates: 1, gateWidth: 10,
+        mainMaterialCost: 18000, postCost: 22000, wireMeshCost: 12000, solarCost: 28000, gateCost: 6000, labourCost: 14000, transportCost: 3000, installCost: 10000, otherCost: 2000,
+      },
+    },
+    {
+      id: "barbed",
+      nameTa: "முள் கம்பி வேலி",
+      nameEn: "Barbed Wire Fencing",
+      descTa: "விவசாய நிலங்களுக்கு சிக்கனமான மற்றும் நீடித்து உழைக்கும் பாரம்பரிய முள் கம்பி வேலி.",
+      descEn: "Cost-effective and durable traditional barbed wire fencing for agricultural land.",
+      image: "images/fencing.jpg",
+      emoji: "🪡",
+      hasStrands: true,
+      hasSolar: false,
+      perMeterRate: { material: 85, post: 80, wire: 55, solar: 0, labour: 45, install: 30 },
+      materialFields: [
+        { key: "wireRolls", labelTa: "கம்பி சுருள்கள் எண்ணிக்கை", labelEn: "Number of Wire Rolls", type: "number", defaultVal: 12 },
+        { key: "rollLength", labelTa: "ஒரு சுருள் நீளம் (மீ)", labelEn: "Wire Length per Roll (m)", type: "number", defaultVal: 150 },
+        { key: "wireGauge", labelTa: "கம்பி தடிமன் (Gauge)", labelEn: "Wire Gauge", type: "text", defaultVal: "12 x 14 Gauge" },
+        { key: "barbedType", labelTa: "முள் கம்பி வகை", labelEn: "Barbed Wire Type", type: "text", defaultVal: "GI Coated 2-Ply" },
+      ],
+      sample: {
+        landArea: 1, boundaryLength: 250, height: 5, sides: 4, postSpacing: 3, posts: 84, strands: 5, gates: 1, gateWidth: 10,
+        mainMaterialCost: 12000, postCost: 20000, wireMeshCost: 13500, solarCost: 0, gateCost: 5000, labourCost: 11000, transportCost: 2500, installCost: 7500, otherCost: 1500,
+      },
+    },
+    {
+      id: "chain-link",
+      nameTa: "செயின் லிங்க் வேலி",
+      nameEn: "Chain Link Fencing",
+      descTa: "பாதுகாப்பான மற்றும் உறுதியான வைர வடிவ கம்பி வலை வேலி.",
+      descEn: "Strong diamond-pattern woven wire mesh fencing for high farm security.",
+      image: "images/fencing.jpg",
+      emoji: "⛓️",
+      hasStrands: false,
+      hasSolar: false,
+      perMeterRate: { material: 160, post: 110, wire: 120, solar: 0, labour: 65, install: 50 },
+      materialFields: [
+        { key: "meshHeight", labelTa: "வலை உயரம் (அடி)", labelEn: "Mesh Height (ft)", type: "number", defaultVal: 5 },
+        { key: "meshRollLength", labelTa: "வலை சுருள் நீளம் (மீ)", labelEn: "Mesh Roll Length (m)", type: "number", defaultVal: 15 },
+        { key: "meshGauge", labelTa: "வலை தடிமன் (Gauge)", labelEn: "Mesh Gauge", type: "text", defaultVal: "10 Gauge GI" },
+        { key: "meshQty", labelTa: "தேவையான சுருள்கள்", labelEn: "Mesh Quantity (Rolls)", type: "number", defaultVal: 17 },
+      ],
+      sample: {
+        landArea: 1, boundaryLength: 250, height: 5, sides: 4, postSpacing: 3, posts: 84, strands: 0, gates: 1, gateWidth: 12,
+        mainMaterialCost: 22000, postCost: 26000, wireMeshCost: 28000, solarCost: 0, gateCost: 7500, labourCost: 16000, transportCost: 3500, installCost: 12000, otherCost: 2500,
+      },
+    },
+    {
+      id: "wire-mesh",
+      nameTa: "கம்பி வலை வேலி",
+      nameEn: "Wire Mesh Fencing",
+      descTa: "சிறிய விலங்குகள், கோழிப் பண்ணை மற்றும் காய்கறித் தோட்டங்களுக்கு ஏற்ற வலை வேலி.",
+      descEn: "Ideal welded/hexagonal wire mesh for vegetable gardens, orchards, and small livestock.",
+      image: "images/fencing.jpg",
+      emoji: "🕸️",
+      hasStrands: false,
+      hasSolar: false,
+      perMeterRate: { material: 130, post: 85, wire: 95, solar: 0, labour: 50, install: 35 },
+      materialFields: [
+        { key: "meshType", labelTa: "வலை வகை", labelEn: "Mesh Type", type: "text", defaultVal: "Welded GI Mesh (2x2 in)" },
+        { key: "meshRollLength", labelTa: "சுருள் நீளம் (மீ)", labelEn: "Mesh Roll Length (m)", type: "number", defaultVal: 30 },
+        { key: "meshHeight", labelTa: "வலை உயரம் (அடி)", labelEn: "Mesh Height (ft)", type: "number", defaultVal: 4 },
+        { key: "requiredQty", labelTa: "தேவையான அளவு (சுருள்கள்)", labelEn: "Required Quantity (Rolls)", type: "number", defaultVal: 9 },
+      ],
+      sample: {
+        landArea: 1, boundaryLength: 250, height: 4, sides: 4, postSpacing: 3, posts: 84, strands: 0, gates: 1, gateWidth: 10,
+        mainMaterialCost: 16000, postCost: 21000, wireMeshCost: 22000, solarCost: 0, gateCost: 5500, labourCost: 12500, transportCost: 2500, installCost: 8500, otherCost: 1500,
+      },
+    },
+    {
+      id: "concrete",
+      nameTa: "கான்கிரீட் / RCC வேலி",
+      nameEn: "Concrete / RCC Fencing",
+      descTa: "நீண்ட ஆயுள் கொண்ட நிரந்தர கான்கிரீட் பலகை மற்றும் தூண் வேலி.",
+      descEn: "Long-lasting permanent precast concrete panel and RCC pole boundary wall.",
+      image: "images/concrete-fencing.jpg",
+      emoji: "🧱",
+      hasStrands: false,
+      hasSolar: false,
+      perMeterRate: { material: 380, post: 180, wire: 0, solar: 0, labour: 120, install: 95 },
+      materialFields: [
+        { key: "panelQty", labelTa: "கான்கிரீட் பலகை எண்ணிக்கை", labelEn: "Concrete Panel Quantity", type: "number", defaultVal: 400 },
+        { key: "panelHeight", labelTa: "பலகை உயரம் (அடி)", labelEn: "Panel Height (ft)", type: "number", defaultVal: 1 },
+        { key: "panelWidth", labelTa: "பலகை அகலம் (அடி)", labelEn: "Panel Width (ft)", type: "number", defaultVal: 6 },
+        { key: "poleQty", labelTa: "தூண் எண்ணிக்கை", labelEn: "Pole Quantity", type: "number", defaultVal: 138 },
+        { key: "foundationMat", labelTa: "அடித்தளப் பொருள்", labelEn: "Foundation Material", type: "text", defaultVal: "PCC Concrete (1:3:6)" },
+      ],
+      sample: {
+        landArea: 1, boundaryLength: 250, height: 6, sides: 4, postSpacing: 2, posts: 126, strands: 0, gates: 1, gateWidth: 12,
+        mainMaterialCost: 92000, postCost: 42000, wireMeshCost: 0, solarCost: 0, gateCost: 12000, labourCost: 28000, transportCost: 10000, installCost: 22000, otherCost: 4000,
+      },
+    },
+    {
+      id: "bamboo",
+      nameTa: "மூங்கில் வேலி",
+      nameEn: "Bamboo Fencing",
+      descTa: "சுற்றுச்சூழலுக்கு உகந்த, குறைந்த செலவில் அமைக்கக்கூடிய இயற்கை மூங்கில் வேலி.",
+      descEn: "Eco-friendly, low-cost natural bamboo fencing for gardens and small farms.",
+      image: "images/bamboo-fencing.jpg",
+      emoji: "🎋",
+      hasStrands: false,
+      hasSolar: false,
+      perMeterRate: { material: 65, post: 40, wire: 15, solar: 0, labour: 35, install: 20 },
+      materialFields: [
+        { key: "bambooPoleQty", labelTa: "மூங்கில் கம்பு எண்ணிக்கை", labelEn: "Bamboo Pole Quantity", type: "number", defaultVal: 300 },
+        { key: "bambooLength", labelTa: "மூங்கில் நீளம் (அடி)", labelEn: "Bamboo Length (ft)", type: "number", defaultVal: 6 },
+        { key: "bambooThickness", labelTa: "மூங்கில் தடிமன் (அங்குலம்)", labelEn: "Bamboo Thickness (in)", type: "number", defaultVal: 2.5 },
+        { key: "bindingMat", labelTa: "கட்டும் கயிறு / கம்பி", labelEn: "Rope / Binding Material", type: "text", defaultVal: "Coir Rope / GI Binding Wire" },
+      ],
+      sample: {
+        landArea: 1, boundaryLength: 250, height: 5, sides: 4, postSpacing: 2.5, posts: 101, strands: 0, gates: 1, gateWidth: 8,
+        mainMaterialCost: 14000, postCost: 9000, wireMeshCost: 3500, solarCost: 0, gateCost: 2500, labourCost: 8500, transportCost: 2000, installCost: 4500, otherCost: 1000,
+      },
+    },
+    {
+      id: "wooden",
+      nameTa: "மர வேலி",
+      nameEn: "Wooden Fencing",
+      descTa: "பண்ணை வீடுகள் மற்றும் கால்நடைப் பட்டிகளுக்கு ஏற்ற உறுதியான மர வேலி.",
+      descEn: "Sturdy timber post-and-plank fencing suited for farmhouses and paddocks.",
+      image: "images/wooden-fencing.jpg",
+      emoji: "🪵",
+      hasStrands: false,
+      hasSolar: false,
+      perMeterRate: { material: 140, post: 95, wire: 15, solar: 0, labour: 55, install: 40 },
+      materialFields: [
+        { key: "woodenPostQty", labelTa: "மரத் தூண்கள் எண்ணிக்கை", labelEn: "Wooden Post Quantity", type: "number", defaultVal: 101 },
+        { key: "woodenPlankQty", labelTa: "மரப் பலகைகள் எண்ணிக்கை", labelEn: "Wooden Plank Quantity", type: "number", defaultVal: 250 },
+        { key: "woodType", labelTa: "மர வகை", labelEn: "Wood Type", type: "text", defaultVal: "Treated Eucalyptus / Casuarina" },
+        { key: "fasteners", labelTa: "ஆணி / போல்ட் வகை", labelEn: "Fasteners", type: "text", defaultVal: "Galvanized Nails & Bolts" },
+      ],
+      sample: {
+        landArea: 1, boundaryLength: 250, height: 4.5, sides: 4, postSpacing: 2.5, posts: 101, strands: 0, gates: 1, gateWidth: 10,
+        mainMaterialCost: 32000, postCost: 22000, wireMeshCost: 3000, solarCost: 0, gateCost: 6000, labourCost: 13000, transportCost: 3500, installCost: 9000, otherCost: 2000,
+      },
+    },
+    {
+      id: "natural",
+      nameTa: "உயிர் வேலி / தாவர வேலி",
+      nameEn: "Natural / Live Plant Fencing",
+      descTa: "மண் வளத்தைக் காக்கும் கிளிரிசிடியா, சவுக்கு, மூங்கில் போன்ற உயிர் வேலி.",
+      descEn: "Living bio-fence using Gliricidia, Agave, or thorny hedge plants that enrich soil.",
+      image: "images/natural-fencing.jpg",
+      emoji: "🌿",
+      hasStrands: false,
+      hasSolar: false,
+      perMeterRate: { material: 30, post: 15, wire: 0, solar: 0, labour: 25, install: 15 },
+      materialFields: [
+        { key: "plantType", labelTa: "தாவர வகை", labelEn: "Plant Type", type: "text", defaultVal: "Gliricidia / Agave / Karuvelam" },
+        { key: "plantQty", labelTa: "செடிகள் எண்ணிக்கை", labelEn: "Number of Plants", type: "number", defaultVal: 500 },
+        { key: "plantSpacing", labelTa: "செடி இடைவெளி (மீட்டர்)", labelEn: "Plant Spacing (m)", type: "number", defaultVal: 0.5 },
+        { key: "soilPrep", labelTa: "மண் தயாரிப்பு", labelEn: "Soil Preparation", type: "text", defaultVal: "Trenching + FYM Compost" },
+        { key: "wateringReq", labelTa: "நீர்ப்பாசனத் தேவை", labelEn: "Watering Requirements", type: "text", defaultVal: "Weekly for first 3 months" },
+      ],
+      sample: {
+        landArea: 1, boundaryLength: 250, height: 5, sides: 4, postSpacing: 5, posts: 51, strands: 0, gates: 1, gateWidth: 10,
+        mainMaterialCost: 7500, postCost: 3500, wireMeshCost: 0, solarCost: 0, gateCost: 3000, labourCost: 6000, transportCost: 1500, installCost: 3500, otherCost: 1000,
+      },
+    },
+  ];
+
+  let activeModule = "crop";
+  let selectedFencingId = "solar";
+  let lastFencingResult = null;
+
+  function getFencingById(id) {
+    return FENCING_TYPES.find((f) => f.id === id) || FENCING_TYPES[0];
+  }
+
+  function sanitizeNonNegative(val) {
+    const n = Number(val);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  }
+
+  function calculateFencingTotals(expenses, boundaryLength, landArea, isSolar) {
+    const mainMaterial = sanitizeNonNegative(expenses.mainMaterialCost);
+    const post = sanitizeNonNegative(expenses.postCost);
+    const wireMesh = sanitizeNonNegative(expenses.wireMeshCost);
+    const solar = isSolar ? sanitizeNonNegative(expenses.solarCost) : 0;
+    const gate = sanitizeNonNegative(expenses.gateCost);
+    const labour = sanitizeNonNegative(expenses.labourCost);
+    const transport = sanitizeNonNegative(expenses.transportCost);
+    const install = sanitizeNonNegative(expenses.installCost);
+    const other = sanitizeNonNegative(expenses.otherCost);
+
+    const totalMaterialCost = mainMaterial + wireMesh + gate;
+    const totalSupportingPostCost = post;
+    const totalEquipmentCost = solar;
+    const totalLabourCost = labour;
+    const totalTransportationCost = transport;
+    const totalInstallationCost = install;
+    const totalOtherExpenses = other;
+
+    const overallCost =
+      totalMaterialCost +
+      totalSupportingPostCost +
+      totalEquipmentCost +
+      totalLabourCost +
+      totalTransportationCost +
+      totalInstallationCost +
+      totalOtherExpenses;
+
+    const safeLength = Number(boundaryLength) > 0 ? Number(boundaryLength) : 0;
+    const safeArea = Number(landArea) > 0 ? Number(landArea) : 0;
+
+    return {
+      totalMaterialCost,
+      totalSupportingPostCost,
+      totalEquipmentCost,
+      totalLabourCost,
+      totalTransportationCost,
+      totalInstallationCost,
+      totalOtherExpenses,
+      overallCost,
+      costPerMeter: safeLength > 0 ? overallCost / safeLength : 0,
+      costPerAcre: safeArea > 0 ? overallCost / safeArea : 0,
+    };
+  }
+
+  function estimateFencingComparison(boundaryLength) {
+    const len = Number(boundaryLength) > 0 ? Number(boundaryLength) : 250;
+    return FENCING_TYPES.map((f) => {
+      const r = f.perMeterRate;
+      const materialCost = Math.round((r.material + r.post + r.wire + r.solar) * len);
+      const labourCost = Math.round(r.labour * len);
+      const installCost = Math.round(r.install * len);
+      const total = materialCost + labourCost + installCost;
+      return {
+        id: f.id,
+        name: currentLang === "ta" ? f.nameTa : f.nameEn,
+        emoji: f.emoji,
+        materialCost,
+        labourCost,
+        installCost,
+        total,
+        perMeter: len > 0 ? total / len : 0,
+      };
+    });
+  }
+
+  function switchModule(mod) {
+    activeModule = mod === "fencing" ? "fencing" : mod === "solar" ? "solar" : "crop";
+    const cropTab = document.getElementById("tab-crop-calc");
+    const fencingTab = document.getElementById("tab-fencing-calc");
+    const solarTab = document.getElementById("tab-solar-calc");
+    const fencingMod = document.getElementById("fencing-module");
+    const solarMod = document.getElementById("solar-module");
+
+    const cropSections = [
+      document.querySelector(".hero-section"),
+      document.getElementById("crop-gallery"),
+      document.getElementById("calculator-section"),
+      document.getElementById("result-section"),
+      document.getElementById("tips-section"),
+      document.getElementById("history-section"),
+    ];
+
+    [
+      [cropTab, "crop"],
+      [fencingTab, "fencing"],
+      [solarTab, "solar"],
+    ].forEach(([tab, key]) => {
+      if (!tab) return;
+      const isAct = activeModule === key;
+      tab.classList.toggle("active", isAct);
+      tab.setAttribute("aria-pressed", isAct ? "true" : "false");
+    });
+
+    if (fencingMod) fencingMod.hidden = activeModule !== "fencing";
+    if (solarMod) solarMod.hidden = activeModule !== "solar";
+
+    if (activeModule === "crop") {
+      cropSections.forEach((el) => {
+        if (el && el.id !== "result-section" && el.id !== "tips-section") {
+          el.hidden = false;
+        }
+      });
+    } else {
+      cropSections.forEach((el) => {
+        if (el) el.hidden = true;
+      });
+      if (activeModule === "fencing") {
+        renderFencingGallery();
+        renderFencingFormForSelected(false);
+        calculateAndRenderFencing();
+      } else if (activeModule === "solar") {
+        calculateAndRenderSolar();
+      }
+    }
+  }
+
+  function renderFencingGallery() {
+    const grid = document.getElementById("fencing-grid");
+    if (!grid) return;
+    grid.innerHTML = FENCING_TYPES.map((f) => {
+      const name = currentLang === "ta" ? f.nameTa : f.nameEn;
+      const desc = currentLang === "ta" ? f.descTa : f.descEn;
+      const isSelected = f.id === selectedFencingId;
+      const mediaHtml = f.image
+        ? `<img src="${f.image}" alt="${name}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" /><span class="crop-emoji-fallback" hidden>${f.emoji}</span>`
+        : `<span class="crop-emoji-fallback">${f.emoji}</span>`;
+      return `
+        <button type="button" class="crop-card ${isSelected ? "selected" : ""}" data-fencing-id="${f.id}">
+          <div class="crop-card-media" style="background:#E8F5E9">${mediaHtml}</div>
+          <div class="crop-card-body">
+            <h3 class="crop-card-title">${name}</h3>
+            <p class="crop-card-category">${desc}</p>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-fencing-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedFencingId = btn.getAttribute("data-fencing-id");
+        renderFencingGallery();
+        renderFencingFormForSelected(true);
+        calculateAndRenderFencing();
+        const calcSec = document.getElementById("fencing-calculator-section");
+        if (calcSec) calcSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function renderFencingFormForSelected(loadSample) {
+    const f = getFencingById(selectedFencingId);
+    const nameEl = document.getElementById("fencing-calc-heading");
+    const descEl = document.getElementById("selected-fencing-desc");
+    const imgEl = document.getElementById("selected-fencing-img");
+    const emojiEl = document.getElementById("selected-fencing-emoji");
+
+    if (nameEl) nameEl.textContent = currentLang === "ta" ? f.nameTa : f.nameEn;
+    if (descEl) descEl.textContent = currentLang === "ta" ? f.descTa : f.descEn;
+    if (emojiEl) emojiEl.textContent = f.emoji;
+    if (imgEl) {
+      if (f.image) {
+        imgEl.src = f.image;
+        imgEl.alt = currentLang === "ta" ? f.nameTa : f.nameEn;
+        imgEl.hidden = false;
+        if (emojiEl) emojiEl.hidden = true;
+      } else {
+        imgEl.hidden = true;
+        if (emojiEl) emojiEl.hidden = false;
+      }
+    }
+
+    const strandsField = document.getElementById("fStrands-field");
+    if (strandsField) strandsField.hidden = !f.hasStrands;
+    const solarField = document.getElementById("fSolarCost-field");
+    if (solarField) solarField.hidden = !f.hasSolar;
+
+    const matContainer = document.getElementById("fencing-material-fields");
+    if (matContainer) {
+      matContainer.innerHTML = f.materialFields
+        .map((mf) => {
+          const label = currentLang === "ta" ? mf.labelTa : mf.labelEn;
+          const inputType = mf.type === "number" ? 'type="number" min="0" step="any"' : 'type="text"';
+          return `
+            <div class="field">
+              <label for="fmat_${mf.key}">${label}</label>
+              <input ${inputType} id="fmat_${mf.key}" data-mat-key="${mf.key}" value="${mf.defaultVal}" />
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    if (loadSample) {
+      const s = f.sample;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal("fLandArea", s.landArea);
+      setVal("fBoundaryLength", s.boundaryLength);
+      setVal("fHeight", s.height);
+      setVal("fSides", s.sides);
+      setVal("fPostSpacing", s.postSpacing);
+      setVal("fPosts", s.posts);
+      setVal("fStrands", s.strands);
+      setVal("fGates", s.gates);
+      setVal("fGateWidth", s.gateWidth);
+      setVal("fMainMaterialCost", s.mainMaterialCost);
+      setVal("fPostCost", s.postCost);
+      setVal("fWireMeshCost", s.wireMeshCost);
+      setVal("fSolarCost", s.solarCost);
+      setVal("fGateCost", s.gateCost);
+      setVal("fLabourCost", s.labourCost);
+      setVal("fTransportCost", s.transportCost);
+      setVal("fInstallCost", s.installCost);
+      setVal("fOtherCost", s.otherCost);
+    }
+  }
+
+  function autoEstimatePostsAndMaterials() {
+    const len = Number(document.getElementById("fBoundaryLength")?.value) || 0;
+    const spacing = Number(document.getElementById("fPostSpacing")?.value) || 0;
+    const postsEl = document.getElementById("fPosts");
+    if (len > 0 && spacing > 0 && postsEl) {
+      postsEl.value = Math.ceil(len / spacing) + 1;
+    }
+  }
+
+  function calculateAndRenderFencing() {
+    const f = getFencingById(selectedFencingId);
+    const errEl = document.getElementById("fencing-form-error");
+    const landArea = Number(document.getElementById("fLandArea")?.value);
+    const boundaryLength = Number(document.getElementById("fBoundaryLength")?.value);
+
+    if (!Number.isFinite(landArea) || landArea <= 0 || !Number.isFinite(boundaryLength) || boundaryLength <= 0) {
+      if (errEl) {
+        errEl.textContent =
+          currentLang === "ta"
+            ? "தயவுசெய்து 0-ஐ விட அதிகமான நில அளவு மற்றும் எல்லை நீளத்தை உள்ளிடவும்."
+            : "Please enter a valid Land Area and Boundary Length greater than 0.";
+        errEl.hidden = false;
+      }
+      return;
+    }
+
+    const expenseIds = [
+      "fMainMaterialCost",
+      "fPostCost",
+      "fWireMeshCost",
+      "fSolarCost",
+      "fGateCost",
+      "fLabourCost",
+      "fTransportCost",
+      "fInstallCost",
+      "fOtherCost",
+    ];
+    for (const id of expenseIds) {
+      const val = Number(document.getElementById(id)?.value || 0);
+      if (val < 0 || !Number.isFinite(val)) {
+        if (errEl) {
+          errEl.textContent =
+            currentLang === "ta"
+              ? "செலவு மதிப்புகள் எதிர்மறையாக இருக்கக்கூடாது."
+              : "Expense values cannot be negative.";
+          errEl.hidden = false;
+        }
+        return;
+      }
+    }
+    if (errEl) errEl.hidden = true;
+
+    const expenses = {
+      mainMaterialCost: document.getElementById("fMainMaterialCost")?.value || 0,
+      postCost: document.getElementById("fPostCost")?.value || 0,
+      wireMeshCost: document.getElementById("fWireMeshCost")?.value || 0,
+      solarCost: document.getElementById("fSolarCost")?.value || 0,
+      gateCost: document.getElementById("fGateCost")?.value || 0,
+      labourCost: document.getElementById("fLabourCost")?.value || 0,
+      transportCost: document.getElementById("fTransportCost")?.value || 0,
+      installCost: document.getElementById("fInstallCost")?.value || 0,
+      otherCost: document.getElementById("fOtherCost")?.value || 0,
+    };
+
+    const totals = calculateFencingTotals(expenses, boundaryLength, landArea, f.hasSolar);
+    lastFencingResult = {
+      fencingId: f.id,
+      fencingName: currentLang === "ta" ? f.nameTa : f.nameEn,
+      landArea,
+      boundaryLength,
+      totals,
+      date: new Date().toLocaleDateString(currentLang === "ta" ? "ta-IN" : "en-IN"),
+    };
+
+    document.getElementById("f-kpi-total").textContent = formatINR(totals.overallCost);
+    document.getElementById("f-kpi-per-meter").textContent = formatINR(totals.costPerMeter);
+    document.getElementById("f-kpi-per-acre").textContent = formatINR(totals.costPerAcre);
+
+    const breakdownItems = [
+      { labelTa: "மொத்த பொருள் செலவு", labelEn: "Total Material Cost", val: totals.totalMaterialCost },
+      { labelTa: "தாங்கு கம்பம் செலவு", labelEn: "Supporting Post Cost", val: totals.totalSupportingPostCost },
+      { labelTa: "சூரிய உபகரண செலவு", labelEn: "Total Equipment Cost", val: totals.totalEquipmentCost },
+      { labelTa: "மொத்த கூலி செலவு", labelEn: "Total Labour Cost", val: totals.totalLabourCost },
+      { labelTa: "போக்குவரத்து செலவு", labelEn: "Total Transportation Cost", val: totals.totalTransportationCost },
+      { labelTa: "நிறுவல் செலவு", labelEn: "Total Installation Cost", val: totals.totalInstallationCost },
+      { labelTa: "மற்ற செலவுகள்", labelEn: "Total Other Expenses", val: totals.totalOtherExpenses },
+    ];
+
+    const bdEl = document.getElementById("fencing-breakdown-list");
+    if (bdEl) {
+      bdEl.innerHTML = breakdownItems
+        .map(
+          (item) => `
+          <div class="fencing-breakdown-item">
+            <span>${currentLang === "ta" ? item.labelTa : item.labelEn}</span>
+            <strong>${formatINR(item.val)}</strong>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    renderFencingComparison(boundaryLength);
+  }
+
+  function renderFencingComparison(boundaryLength) {
+    const rows = estimateFencingComparison(boundaryLength);
+    const tbody = document.getElementById("fencing-compare-tbody");
+    const chart = document.getElementById("fencing-compare-chart");
+    const maxTotal = Math.max(...rows.map((r) => r.total), 1);
+
+    if (tbody) {
+      tbody.innerHTML = rows
+        .map(
+          (r) => `
+          <tr class="${r.id === selectedFencingId ? "active-fencing-row" : ""}">
+            <td>${r.emoji} ${r.name}</td>
+            <td>${formatINR(r.materialCost)}</td>
+            <td>${formatINR(r.labourCost)}</td>
+            <td>${formatINR(r.installCost)}</td>
+            <td><strong>${formatINR(r.total)}</strong></td>
+            <td>${formatINR(r.perMeter)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    if (chart) {
+      chart.innerHTML = rows
+        .map((r) => {
+          const pct = Math.max(4, Math.round((r.total / maxTotal) * 100));
+          return `
+            <div class="fencing-chart-row">
+              <span>${r.emoji} ${r.name}</span>
+              <div class="fencing-chart-bar-wrap">
+                <div class="fencing-chart-bar" style="width:${pct}%"></div>
+              </div>
+              <strong>${formatINR(r.total)}</strong>
+            </div>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  function loadFencingHistory() {
+    try {
+      const raw = localStorage.getItem(STORAGE_FENCING_HISTORY_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveFencingHistory(list) {
+    try {
+      localStorage.setItem(STORAGE_FENCING_HISTORY_KEY, JSON.stringify(list));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function renderFencingHistory() {
+    const listEl = document.getElementById("fencing-history-list");
+    const clearBtn = document.getElementById("fencing-clear-history-btn");
+    const history = loadFencingHistory();
+    if (!listEl) return;
+
+    if (history.length === 0) {
+      if (clearBtn) clearBtn.hidden = true;
+      listEl.innerHTML = `<p class="empty-text">${
+        currentLang === "ta" ? "சேமிக்கப்பட்ட வேலி கணக்கீடுகள் இல்லை." : "No saved fencing calculations yet."
+      }</p>`;
+      return;
+    }
+
+    if (clearBtn) clearBtn.hidden = false;
+    listEl.innerHTML = history
+      .map(
+        (h) => `
+        <div class="history-item">
+          <div>
+            <strong>${h.fencingName}</strong> · ${h.landArea} ${currentLang === "ta" ? "ஏக்கர்" : "Acres"} · ${h.boundaryLength} m
+            <div style="font-size:0.85rem;color:#5c6658;">${h.date}</div>
+          </div>
+          <strong>${formatINR(h.overallCost)}</strong>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  function exportFencingPdf() {
+    if (!lastFencingResult) calculateAndRenderFencing();
+    if (!lastFencingResult) return;
+
+    const farmerName = document.getElementById("fFarmerName")?.value?.trim() || "-";
+    const farmerVillage = document.getElementById("fFarmerVillage")?.value?.trim() || "-";
+    const r = lastFencingResult;
+    const tData = r.totals;
+
+    const win = window.open("", "_blank", "width=820,height=900");
+    if (!win) {
+      window.print();
+      return;
+    }
+
+    win.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8" />
+        <title>Fencing Cost Report - ${r.fencingName}</title>
+        <style>
+          body { font-family: system-ui, sans-serif; padding: 32px; color: #2c241b; }
+          h1 { color: #2e7d32; margin-bottom: 4px; }
+          .meta { color: #5c6658; margin-bottom: 20px; font-size: 14px; }
+          table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+          th, td { border: 1px solid #d5dfd0; padding: 10px 12px; text-align: left; }
+          th { background: #f1f7ee; }
+          .total-row { background: #e8f5e9; font-weight: bold; font-size: 16px; }
+        </style>
+      </head>
+      <body>
+        <h1>🌾 Uzhavan Profit Meter — Fencing Cost Report</h1>
+        <div class="meta">Date: ${r.date} | Farmer: ${farmerName} | Village: ${farmerVillage}</div>
+        <table>
+          <tr><th>Selected Fencing Type</th><td>${r.fencingName}</td></tr>
+          <tr><th>Land Area</th><td>${r.landArea} Acres</td></tr>
+          <tr><th>Boundary Length</th><td>${r.boundaryLength} Meters</td></tr>
+        </table>
+        <h3>Expense Breakdown</h3>
+        <table>
+          <tr><th>Category</th><th>Amount (₹)</th></tr>
+          <tr><td>Total Material Cost</td><td>${formatINR(tData.totalMaterialCost)}</td></tr>
+          <tr><td>Total Supporting Post Cost</td><td>${formatINR(tData.totalSupportingPostCost)}</td></tr>
+          <tr><td>Total Equipment Cost</td><td>${formatINR(tData.totalEquipmentCost)}</td></tr>
+          <tr><td>Total Labour Cost</td><td>${formatINR(tData.totalLabourCost)}</td></tr>
+          <tr><td>Total Transportation Cost</td><td>${formatINR(tData.totalTransportationCost)}</td></tr>
+          <tr><td>Total Installation Cost</td><td>${formatINR(tData.totalInstallationCost)}</td></tr>
+          <tr><td>Total Other Expenses</td><td>${formatINR(tData.totalOtherExpenses)}</td></tr>
+          <tr class="total-row"><td>Overall Fencing Installation Cost</td><td>${formatINR(tData.overallCost)}</td></tr>
+          <tr><td>Cost Per Meter</td><td>${formatINR(tData.costPerMeter)}</td></tr>
+          <tr><td>Cost Per Acre</td><td>${formatINR(tData.costPerAcre)}</td></tr>
+        </table>
+        <script>window.onload = function() { window.print(); };</script>
+      </body>
+      </html>
+    `);
+    win.document.close();
+  }
+
+  function initFencingModule() {
+    const cropTab = document.getElementById("tab-crop-calc");
+    const fencingTab = document.getElementById("tab-fencing-calc");
+    if (cropTab) cropTab.addEventListener("click", () => switchModule("crop"));
+    if (fencingTab) fencingTab.addEventListener("click", () => switchModule("fencing"));
+
+    const changeBtn = document.getElementById("change-fencing-btn");
+    if (changeBtn) {
+      changeBtn.addEventListener("click", () => {
+        document.getElementById("fencing-gallery")?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    const form = document.getElementById("fencing-form");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        calculateAndRenderFencing();
+      });
+      form.addEventListener("input", (e) => {
+        if (e.target.id === "fBoundaryLength" || e.target.id === "fPostSpacing") {
+          autoEstimatePostsAndMaterials();
+        }
+        calculateAndRenderFencing();
+      });
+    }
+
+    document.getElementById("fencing-sample-btn")?.addEventListener("click", () => {
+      renderFencingFormForSelected(true);
+      calculateAndRenderFencing();
+    });
+
+    document.getElementById("fencing-reset-btn")?.addEventListener("click", () => {
+      document.getElementById("fencing-form")?.reset();
+      calculateAndRenderFencing();
+    });
+
+    document.getElementById("fencing-save-btn")?.addEventListener("click", () => {
+      if (!lastFencingResult) calculateAndRenderFencing();
+      if (!lastFencingResult) return;
+      const history = loadFencingHistory();
+      history.unshift({
+        fencingName: lastFencingResult.fencingName,
+        landArea: lastFencingResult.landArea,
+        boundaryLength: lastFencingResult.boundaryLength,
+        overallCost: lastFencingResult.totals.overallCost,
+        date: lastFencingResult.date,
+      });
+      saveFencingHistory(history.slice(0, 20));
+      renderFencingHistory();
+    });
+
+    document.getElementById("fencing-clear-history-btn")?.addEventListener("click", () => {
+      saveFencingHistory([]);
+      renderFencingHistory();
+    });
+
+    document.getElementById("fencing-pdf-btn")?.addEventListener("click", exportFencingPdf);
+
+    // Re-render fencing UI when language toggles
+    document.getElementById("lang-toggle")?.addEventListener("click", () => {
+      setTimeout(() => {
+        if (activeModule === "fencing") {
+          renderFencingGallery();
+          renderFencingFormForSelected(false);
+          calculateAndRenderFencing();
+          renderFencingHistory();
+        }
+      }, 0);
+    });
+
+    renderFencingGallery();
+    renderFencingFormForSelected(true);
+    renderFencingHistory();
+  }
+
+  /* ------------------------------------------------------------------------
+     12C. AGRICULTURAL SOLAR PANEL CALCULATOR MODULE
+     ------------------------------------------------------------------------ */
+  let lastSolarResult = null;
+  const SOLAR_TARIFF_INR = 7; // ₹7 per kWh
+
+  function fillSolarSample() {
+    const defaults = {
+      sCapacityKw: 5,
+      sPanelWattage: 500,
+      sNumPanels: 10,
+      sSunlightHours: 5.5,
+      sEfficiency: 80,
+      sPanelCost: 125000,
+      sInverterCost: 45000,
+      sBatteryCost: 50000,
+      sMountingCost: 20000,
+      sWiringCost: 15000,
+      sInstallCost: 20000,
+      sTransportCost: 5000,
+      sOtherCost: 5000,
+      sSubsidyPct: 40,
+    };
+    Object.entries(defaults).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    });
+    const eligEl = document.getElementById("sSubsidyEligible");
+    if (eligEl) eligEl.value = "yes";
+    const pctField = document.getElementById("sSubsidyPct-field");
+    if (pctField) pctField.hidden = false;
+  }
+
+  function calculateAndRenderSolar() {
+    const errEl = document.getElementById("solar-form-error");
+    const capacityKw = Number(document.getElementById("sCapacityKw")?.value);
+    const panelWattage = Number(document.getElementById("sPanelWattage")?.value);
+    const sunlightHours = Number(document.getElementById("sSunlightHours")?.value);
+    const efficiency = Number(document.getElementById("sEfficiency")?.value);
+    const eligible = document.getElementById("sSubsidyEligible")?.value === "yes";
+    const subsidyPct = eligible ? Number(document.getElementById("sSubsidyPct")?.value || 0) : 0;
+
+    if (!Number.isFinite(capacityKw) || capacityKw <= 0 || !Number.isFinite(panelWattage) || panelWattage <= 0) {
+      if (errEl) {
+        errEl.textContent =
+          currentLang === "ta"
+            ? "சூரிய அமைப்பு திறன் (kW) மற்றும் தகடு திறன் (Watts) 0-ஐ விட அதிகமாக இருக்க வேண்டும்."
+            : "Solar System Capacity (kW) and Panel Wattage (W) must be greater than 0.";
+        errEl.hidden = false;
+      }
+      return;
+    }
+
+    if (!Number.isFinite(efficiency) || efficiency <= 0 || efficiency > 100 || !Number.isFinite(subsidyPct) || subsidyPct < 0 || subsidyPct > 100) {
+      if (errEl) {
+        errEl.textContent =
+          currentLang === "ta"
+            ? "செயல்திறன் மற்றும் மானிய சதவீதம் 0 முதல் 100 வரை இருக்க வேண்டும்."
+            : "Efficiency and Subsidy percentages must be between 0 and 100.";
+        errEl.hidden = false;
+      }
+      return;
+    }
+
+    const costIds = [
+      "sPanelCost",
+      "sInverterCost",
+      "sBatteryCost",
+      "sMountingCost",
+      "sWiringCost",
+      "sInstallCost",
+      "sTransportCost",
+      "sOtherCost",
+    ];
+    for (const id of costIds) {
+      const v = Number(document.getElementById(id)?.value || 0);
+      if (v < 0 || !Number.isFinite(v)) {
+        if (errEl) {
+          errEl.textContent =
+            currentLang === "ta"
+              ? "செலவு மதிப்புகள் எதிர்மறையாக இருக்கக்கூடாது."
+              : "Expense values cannot be negative.";
+          errEl.hidden = false;
+        }
+        return;
+      }
+    }
+    if (errEl) errEl.hidden = true;
+
+    const numPanels = Math.ceil((capacityKw * 1000) / panelWattage);
+    const numPanelsEl = document.getElementById("sNumPanels");
+    if (numPanelsEl) numPanelsEl.value = numPanels;
+
+    const dailyGenKwh = Math.max(0, capacityKw * (Number.isFinite(sunlightHours) ? sunlightHours : 0) * (efficiency / 100));
+    const dailyGenEl = document.getElementById("sDailyGenKwh");
+    if (dailyGenEl) dailyGenEl.value = dailyGenKwh.toFixed(2);
+
+    const panelCost = sanitizeNonNegative(document.getElementById("sPanelCost")?.value);
+    const inverterCost = sanitizeNonNegative(document.getElementById("sInverterCost")?.value);
+    const batteryCost = sanitizeNonNegative(document.getElementById("sBatteryCost")?.value);
+    const mountingCost = sanitizeNonNegative(document.getElementById("sMountingCost")?.value);
+    const wiringCost = sanitizeNonNegative(document.getElementById("sWiringCost")?.value);
+    const installCost = sanitizeNonNegative(document.getElementById("sInstallCost")?.value);
+    const transportCost = sanitizeNonNegative(document.getElementById("sTransportCost")?.value);
+    const otherCost = sanitizeNonNegative(document.getElementById("sOtherCost")?.value);
+
+    const totalEquipmentCost = panelCost + inverterCost + batteryCost + mountingCost + wiringCost;
+    const totalInstallationCost = installCost + transportCost + otherCost;
+    const totalSystemCost = totalEquipmentCost + totalInstallationCost;
+    const subsidyAmount = eligible ? (totalSystemCost * subsidyPct) / 100 : 0;
+    const finalCost = Math.max(0, totalSystemCost - subsidyAmount);
+
+    const monthlyGenKwh = dailyGenKwh * 30;
+    const annualGenKwh = dailyGenKwh * 365;
+    const monthlySavings = monthlyGenKwh * SOLAR_TARIFF_INR;
+    const annualSavings = annualGenKwh * SOLAR_TARIFF_INR;
+    const paybackYears = annualSavings > 0 ? finalCost / annualSavings : 0;
+
+    lastSolarResult = {
+      capacityKw,
+      panelWattage,
+      numPanels,
+      dailyGenKwh,
+      monthlyGenKwh,
+      annualGenKwh,
+      totalEquipmentCost,
+      totalInstallationCost,
+      totalSystemCost,
+      subsidyAmount,
+      finalCost,
+      monthlySavings,
+      annualSavings,
+      paybackYears,
+      date: new Date().toLocaleDateString(currentLang === "ta" ? "ta-IN" : "en-IN"),
+    };
+
+    document.getElementById("s-kpi-total").textContent = formatINR(totalSystemCost);
+    document.getElementById("s-kpi-subsidy").textContent = formatINR(subsidyAmount);
+    document.getElementById("s-kpi-final").textContent = formatINR(finalCost);
+    document.getElementById("s-kpi-daily").textContent = `${dailyGenKwh.toFixed(1)} kWh`;
+    document.getElementById("s-kpi-monthly").textContent = `${Math.round(monthlyGenKwh)} kWh`;
+    document.getElementById("s-kpi-savings").textContent = formatINR(annualSavings);
+    document.getElementById("s-kpi-payback").textContent = `${paybackYears.toFixed(1)} ${currentLang === "ta" ? "ஆண்டுகள்" : "yrs"}`;
+
+    const bdItems = [
+      { labelTa: "மொத்த உபகரண செலவு", labelEn: "Total Equipment Cost", val: formatINR(totalEquipmentCost) },
+      { labelTa: "மொத்த நிறுவல் & இதர செலவு", labelEn: "Total Installation Cost", val: formatINR(totalInstallationCost) },
+      { labelTa: "மாதாந்திர மின்சார சேமிப்பு", labelEn: "Est. Monthly Savings", val: formatINR(monthlySavings) },
+      { labelTa: "ஆண்டு மின் உற்பத்தி", labelEn: "Annual Generation", val: `${Math.round(annualGenKwh)} kWh` },
+    ];
+    const bdEl = document.getElementById("solar-breakdown-list");
+    if (bdEl) {
+      bdEl.innerHTML = bdItems
+        .map(
+          (i) => `
+          <div class="fencing-breakdown-item">
+            <span>${currentLang === "ta" ? i.labelTa : i.labelEn}</span>
+            <strong>${i.val}</strong>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
+  function exportSolarPdf() {
+    if (!lastSolarResult) calculateAndRenderSolar();
+    if (!lastSolarResult) return;
+    const r = lastSolarResult;
+    const win = window.open("", "_blank", "width=820,height=900");
+    if (!win) {
+      window.print();
+      return;
+    }
+    win.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8" />
+        <title>Solar Panel Cost Report</title>
+        <style>
+          body { font-family: system-ui, sans-serif; padding: 32px; color: #2c241b; }
+          h1 { color: #2e7d32; margin-bottom: 4px; }
+          .meta { color: #5c6658; margin-bottom: 20px; font-size: 14px; }
+          table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+          th, td { border: 1px solid #d5dfd0; padding: 10px 12px; text-align: left; }
+          th { background: #f1f7ee; }
+          .total-row { background: #e8f5e9; font-weight: bold; font-size: 16px; }
+        </style>
+      </head>
+      <body>
+        <h1>☀️ Uzhavan Profit Meter — Solar Panel Cost Report</h1>
+        <div class="meta">Date: ${r.date}</div>
+        <table>
+          <tr><th>System Capacity</th><td>${r.capacityKw} kW (${r.numPanels} panels × ${r.panelWattage} W)</td></tr>
+          <tr><th>Daily / Monthly / Annual Generation</th><td>${r.dailyGenKwh.toFixed(1)} kWh / ${Math.round(r.monthlyGenKwh)} kWh / ${Math.round(r.annualGenKwh)} kWh</td></tr>
+          <tr><th>Total Equipment Cost</th><td>${formatINR(r.totalEquipmentCost)}</td></tr>
+          <tr><th>Total Installation Cost</th><td>${formatINR(r.totalInstallationCost)}</td></tr>
+          <tr><th>Total System Cost</th><td>${formatINR(r.totalSystemCost)}</td></tr>
+          <tr><th>Subsidy Amount</th><td>${formatINR(r.subsidyAmount)}</td></tr>
+          <tr class="total-row"><td>Final Cost After Subsidy</td><td>${formatINR(r.finalCost)}</td></tr>
+          <tr><th>Estimated Annual Savings</th><td>${formatINR(r.annualSavings)}</td></tr>
+          <tr><th>Estimated Payback Period</th><td>${r.paybackYears.toFixed(1)} years</td></tr>
+        </table>
+        <script>window.onload = function() { window.print(); };</script>
+      </body>
+      </html>
+    `);
+    win.document.close();
+  }
+
+  function initSolarModule() {
+    document.getElementById("tab-solar-calc")?.addEventListener("click", () => switchModule("solar"));
+    const form = document.getElementById("solar-form");
+    if (form) {
+      form.addEventListener("input", calculateAndRenderSolar);
+      form.addEventListener("change", calculateAndRenderSolar);
+    }
+    document.getElementById("sSubsidyEligible")?.addEventListener("change", (e) => {
+      const pctField = document.getElementById("sSubsidyPct-field");
+      if (pctField) pctField.hidden = e.target.value !== "yes";
+      calculateAndRenderSolar();
+    });
+    document.getElementById("solar-sample-btn")?.addEventListener("click", () => {
+      fillSolarSample();
+      calculateAndRenderSolar();
+    });
+    document.getElementById("solar-reset-btn")?.addEventListener("click", () => {
+      document.getElementById("solar-form")?.reset();
+      calculateAndRenderSolar();
+    });
+    document.getElementById("solar-pdf-btn")?.addEventListener("click", exportSolarPdf);
+    document.getElementById("solar-print-btn")?.addEventListener("click", () => window.print());
+
+    document.getElementById("lang-toggle")?.addEventListener("click", () => {
+      setTimeout(() => {
+        if (activeModule === "solar") calculateAndRenderSolar();
+      }, 0);
+    });
+
+    fillSolarSample();
+    calculateAndRenderSolar();
+  }
+
+  /* ------------------------------------------------------------------------
      13. INITIALIZE APP
      ------------------------------------------------------------------------ */
   function init() {
     bindEvents();
     bindTouchVoiceGuidance();
+    initFencingModule();
+    initSolarModule();
     const savedScrollY = restoreSessionState();
     applyLanguage();
     if (savedScrollY > 0) {

@@ -87,6 +87,42 @@
     </header>
 
     <main id="top">
+      <!-- MODULE SWITCHER BAR -->
+      <nav class="module-switcher no-print" aria-label="Calculator modules">
+        <div class="container module-switcher-inner">
+          <button
+            type="button"
+            id="tab-crop-calc"
+            class="module-tab active"
+            data-module="crop"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">🌾</span>
+            <span data-i18n="moduleCrop">பயிர் லாபக் கணக்கீடு</span>
+          </button>
+          <button
+            type="button"
+            id="tab-fencing-calc"
+            class="module-tab"
+            data-module="fencing"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true">🚧</span>
+            <span data-i18n="moduleFencing">வேலி செலவுக் கணக்கீடு</span>
+          </button>
+          <button
+            type="button"
+            id="tab-solar-calc"
+            class="module-tab"
+            data-module="solar"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true">☀️</span>
+            <span data-i18n="moduleSolar">சூரிய சக்தி கணக்கீடு</span>
+          </button>
+        </div>
+      </nav>
+
       <!-- 2. HERO SECTION -->
       <section class="hero-section" aria-labelledby="hero-title">
         <!-- Rich offline vector farm scenery backdrop -->
@@ -206,6 +242,10 @@
               <button type="button" class="filter-btn" data-category="pulses">
                 <span aria-hidden="true">🫘</span>
                 <span data-i18n="catPulses">பயறு வகைகள்</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="other">
+                <span aria-hidden="true">🌱</span>
+                <span data-i18n="catOther">மற்றவை</span>
               </button>
             </div>
           </div>
@@ -739,6 +779,456 @@
           </div>
         </div>
       </section>
+
+      <!-- ================================================================
+           FENCING COST CALCULATOR MODULE
+           ================================================================ -->
+      <div id="fencing-module" hidden>
+        <!-- FENCING TYPE GALLERY -->
+        <section id="fencing-gallery" class="section crop-section" aria-labelledby="fencing-gallery-title">
+          <div class="container">
+            <div class="section-header">
+              <h2 id="fencing-gallery-title" class="section-title" data-i18n="fencingGalleryTitle">
+                🚧 வேலி வகையைத் தேர்ந்தெடுக்கவும்
+              </h2>
+              <p class="section-subtitle" data-i18n="fencingGallerySubtitle">
+                உங்கள் நிலம் அல்லது தோட்டத்திற்கு ஏற்ற வேலி வகையைத் தேர்ந்தெடுத்து செலவைக் கணக்கிடுங்கள்
+              </p>
+            </div>
+            <div id="fencing-grid" class="crop-grid" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- FENCING CALCULATOR FORM -->
+        <section id="fencing-calculator-section" class="section calculator-section" aria-labelledby="fencing-calc-heading">
+          <div class="container">
+            <div class="card calculator-card">
+              <!-- Selected Fencing Banner -->
+              <div class="selected-crop-banner">
+                <div class="selected-crop-media" id="selected-fencing-media">
+                  <img id="selected-fencing-img" src="" alt="" hidden />
+                  <span id="selected-fencing-emoji" class="selected-crop-emoji" aria-hidden="true">⚡</span>
+                </div>
+                <div class="selected-crop-info">
+                  <span class="selected-crop-label" data-i18n="selectedFencingLabel">தேர்ந்தெடுக்கப்பட்ட வேலி</span>
+                  <h2 id="fencing-calc-heading" class="selected-crop-name">சூரிய மின் வேலி</h2>
+                  <p id="selected-fencing-desc" class="selected-fencing-desc"></p>
+                </div>
+                <button type="button" id="change-fencing-btn" class="btn btn-outline btn-sm">
+                  <span aria-hidden="true">🔄</span>
+                  <span data-i18n="changeFencing">வேலி மாற்று</span>
+                </button>
+              </div>
+
+              <form id="fencing-form" novalidate>
+                <!-- A. Land Area & Fencing Requirements -->
+                <div class="form-group-block">
+                  <h3 class="form-block-title" data-i18n="fencingReqTitle">
+                    📐 A. நில அளவு மற்றும் வேலி தேவைகள்
+                  </h3>
+                  <div class="input-grid input-grid-3">
+                    <div class="field">
+                      <label for="fLandArea" data-i18n="fLandAreaLabel">நில அளவு (ஏக்கர்)</label>
+                      <input type="number" id="fLandArea" min="0.01" step="any" inputmode="decimal" placeholder="1" />
+                    </div>
+                    <div class="field">
+                      <label for="fBoundaryLength" data-i18n="fBoundaryLengthLabel">எல்லை நீளம் (மீட்டர்)</label>
+                      <input type="number" id="fBoundaryLength" min="1" step="any" inputmode="decimal" placeholder="250" />
+                    </div>
+                    <div class="field">
+                      <label for="fHeight" data-i18n="fHeightLabel">வேலி உயரம் (அடி)</label>
+                      <input type="number" id="fHeight" min="1" step="any" inputmode="decimal" placeholder="5" />
+                    </div>
+                    <div class="field">
+                      <label for="fSides" data-i18n="fSidesLabel">பக்கங்களின் எண்ணிக்கை</label>
+                      <input type="number" id="fSides" min="1" max="20" step="1" inputmode="numeric" placeholder="4" />
+                    </div>
+                    <div class="field">
+                      <label for="fPostSpacing" data-i18n="fPostSpacingLabel">கம்பம் இடைவெளி (மீட்டர்)</label>
+                      <input type="number" id="fPostSpacing" min="0.5" step="any" inputmode="decimal" placeholder="3" />
+                    </div>
+                    <div class="field">
+                      <label for="fPosts" data-i18n="fPostsLabel">தாங்கு கம்பங்கள் எண்ணிக்கை</label>
+                      <input type="number" id="fPosts" min="0" step="1" inputmode="numeric" placeholder="84" />
+                    </div>
+                    <div class="field" id="fStrands-field">
+                      <label for="fStrands" data-i18n="fStrandsLabel">கம்பி வரிசைகள் எண்ணிக்கை</label>
+                      <input type="number" id="fStrands" min="0" step="1" inputmode="numeric" placeholder="5" />
+                    </div>
+                    <div class="field">
+                      <label for="fGates" data-i18n="fGatesLabel">கேட்டுகள் எண்ணிக்கை</label>
+                      <input type="number" id="fGates" min="0" step="1" inputmode="numeric" placeholder="1" />
+                    </div>
+                    <div class="field">
+                      <label for="fGateWidth" data-i18n="fGateWidthLabel">கேட் அகலம் (அடி)</label>
+                      <input type="number" id="fGateWidth" min="0" step="any" inputmode="decimal" placeholder="10" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- B. Fencing Material Details (Dynamic) -->
+                <div class="form-group-block">
+                  <h3 class="form-block-title" data-i18n="fencingMatTitle">
+                    🧱 B. வேலி பொருட்கள் விவரம்
+                  </h3>
+                  <div id="fencing-material-fields" class="input-grid input-grid-3"></div>
+                </div>
+
+                <!-- C. Fencing Expenses -->
+                <div class="form-group-block">
+                  <h3 class="form-block-title" data-i18n="fencingExpTitle">
+                    💸 C. வேலி செலவுகள் (₹)
+                  </h3>
+                  <div class="input-grid input-grid-3">
+                    <div class="field">
+                      <label for="fMainMaterialCost" data-i18n="fMainMaterialCostLabel">முக்கிய பொருள் செலவு (₹)</label>
+                      <input type="number" id="fMainMaterialCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                    <div class="field">
+                      <label for="fPostCost" data-i18n="fPostCostLabel">தாங்கு கம்பம் செலவு (₹)</label>
+                      <input type="number" id="fPostCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                    <div class="field">
+                      <label for="fWireMeshCost" data-i18n="fWireMeshCostLabel">கம்பி / வலை செலவு (₹)</label>
+                      <input type="number" id="fWireMeshCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                    <div class="field" id="fSolarCost-field">
+                      <label for="fSolarCost" data-i18n="fSolarCostLabel">சூரிய சக்தி உபகரண செலவு (₹)</label>
+                      <input type="number" id="fSolarCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                    <div class="field">
+                      <label for="fGateCost" data-i18n="fGateCostLabel">கேட் செலவு (₹)</label>
+                      <input type="number" id="fGateCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                    <div class="field">
+                      <label for="fLabourCost" data-i18n="fLabourCostLabel">கூலி செலவு (₹)</label>
+                      <input type="number" id="fLabourCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                    <div class="field">
+                      <label for="fTransportCost" data-i18n="fTransportCostLabel">போக்குவரத்து செலவு (₹)</label>
+                      <input type="number" id="fTransportCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                    <div class="field">
+                      <label for="fInstallCost" data-i18n="fInstallCostLabel">நிறுவல் செலவு (₹)</label>
+                      <input type="number" id="fInstallCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                    <div class="field">
+                      <label for="fOtherCost" data-i18n="fOtherCostLabel">மற்ற செலவுகள் (₹)</label>
+                      <input type="number" id="fOtherCost" min="0" step="any" inputmode="numeric" placeholder="0" />
+                    </div>
+                  </div>
+                </div>
+
+                <div id="fencing-form-error" class="form-error" role="alert" hidden></div>
+
+                <div class="form-actions">
+                  <button type="submit" id="fencing-calc-btn" class="btn btn-primary btn-large">
+                    <span aria-hidden="true">📊</span>
+                    <span data-i18n="calculateFencing">வேலி செலவைக் கணக்கிடு</span>
+                  </button>
+                  <button type="button" id="fencing-sample-btn" class="btn btn-secondary btn-large">
+                    <span aria-hidden="true">📋</span>
+                    <span data-i18n="loadSample">மாதிரி மதிப்புகள்</span>
+                  </button>
+                  <button type="button" id="fencing-reset-btn" class="btn btn-outline btn-large">
+                    <span aria-hidden="true">🔄</span>
+                    <span data-i18n="resetBtn">மீட்டமை</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- FENCING RESULTS -->
+        <section id="fencing-result-section" class="section result-section" aria-labelledby="fencing-result-heading">
+          <div class="container">
+            <h2 id="fencing-result-heading" class="section-title" data-i18n="fencingResultTitle">
+              📊 வேலி செலவு சுருக்கம்
+            </h2>
+
+            <div class="kpi-grid">
+              <div class="kpi-card kpi-profit">
+                <span class="kpi-label" data-i18n="fTotalCostLabel">மொத்த வேலி செலவு</span>
+                <strong id="f-kpi-total" class="kpi-value">₹0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="fCostPerMeterLabel">ஒரு மீட்டருக்கான செலவு</span>
+                <strong id="f-kpi-per-meter" class="kpi-value">₹0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="fCostPerAcreLabel">ஒரு ஏக்கருக்கான செலவு</span>
+                <strong id="f-kpi-per-acre" class="kpi-value">₹0</strong>
+              </div>
+            </div>
+
+            <div class="card breakdown-card">
+              <h3 class="form-block-title" data-i18n="fBreakdownTitle">செலவு விவரம்</h3>
+              <div id="fencing-breakdown-list" class="fencing-breakdown-grid"></div>
+            </div>
+
+            <!-- Optional Farmer Details & Actions -->
+            <div class="card breakdown-card no-print">
+              <h3 class="form-block-title" data-i18n="fFarmerDetailsTitle">விவசாயி விவரம் (விருப்பத்திற்குரியது - PDF அறிக்கைக்கு)</h3>
+              <div class="input-grid input-grid-2">
+                <div class="field">
+                  <label for="fFarmerName" data-i18n="fFarmerNameLabel">விவசாயி பெயர்</label>
+                  <input type="text" id="fFarmerName" placeholder="எ.கா. முருகன்" />
+                </div>
+                <div class="field">
+                  <label for="fFarmerVillage" data-i18n="fFarmerVillageLabel">கிராமம் / ஊர்</label>
+                  <input type="text" id="fFarmerVillage" placeholder="எ.கா. தஞ்சாவூர்" />
+                </div>
+              </div>
+              <div class="form-actions" style="margin-top: 1rem;">
+                <button type="button" id="fencing-save-btn" class="btn btn-primary">
+                  <span aria-hidden="true">💾</span>
+                  <span data-i18n="saveCalcBtn">கணக்கீட்டை சேமி</span>
+                </button>
+                <button type="button" id="fencing-pdf-btn" class="btn btn-secondary">
+                  <span aria-hidden="true">📄</span>
+                  <span data-i18n="downloadPdfBtn">PDF அறிக்கை பதிவிறக்கு</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FENCING COMPARISON -->
+        <section id="fencing-comparison-section" class="section" aria-labelledby="fencing-compare-title">
+          <div class="container">
+            <div class="card">
+              <h2 id="fencing-compare-title" class="section-title" data-i18n="fCompareTitle">
+                ⚖️ 8 வேலி வகைகளின் செலவு ஒப்பீடு
+              </h2>
+              <p class="section-subtitle" data-i18n="fCompareSubtitle">
+                தற்போதைய எல்லை நீளம் மற்றும் நில அளவிற்கு ஏற்ப அனைத்து வேலி வகைகளின் மதிப்பீட்டு செலவு
+              </p>
+              <div class="fencing-table-wrap">
+                <table class="fencing-compare-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="fColType">வேலி வகை</th>
+                      <th data-i18n="fColMaterial">பொருள் செலவு</th>
+                      <th data-i18n="fColLabour">கூலி செலவு</th>
+                      <th data-i18n="fColInstall">நிறுவல் செலவு</th>
+                      <th data-i18n="fColTotal">மொத்த மதிப்பீடு</th>
+                      <th data-i18n="fColPerMeter">மீட்டர் செலவு</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fencing-compare-tbody"></tbody>
+                </table>
+              </div>
+              <div id="fencing-compare-chart" class="fencing-compare-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SAVED FENCING HISTORY -->
+        <section id="fencing-history-section" class="section history-section no-print" aria-labelledby="fencing-history-title">
+          <div class="container">
+            <div class="card history-card">
+              <div class="history-header">
+                <h2 id="fencing-history-title" class="section-title" data-i18n="fHistoryTitle">
+                  🗂️ சேமிக்கப்பட்ட வேலி கணக்கீடுகள்
+                </h2>
+                <button type="button" id="fencing-clear-history-btn" class="btn btn-outline btn-sm" hidden>
+                  <span aria-hidden="true">🗑️</span>
+                  <span data-i18n="clearAll">அனைத்தையும் அழி</span>
+                </button>
+              </div>
+            <div id="fencing-history-list" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- ================================================================
+           AGRICULTURAL SOLAR PANEL CALCULATOR MODULE
+           ================================================================ -->
+      <div id="solar-module" hidden>
+        <section id="solar-calculator-section" class="section calculator-section" aria-labelledby="solar-calc-heading">
+          <div class="container">
+            <div class="card calculator-card">
+              <div class="selected-crop-banner">
+                <div class="selected-crop-media">
+                  <img src="images/solar-panel.jpg" alt="Solar Panel" />
+                </div>
+                <div class="selected-crop-info">
+                  <span class="selected-crop-label" data-i18n="solarCalcLabel">வேளாண் சூரிய சக்தி கணக்கீடு</span>
+                  <h2 id="solar-calc-heading" class="selected-crop-name" data-i18n="solarCalcTitle">சூரிய மின் தகடு செலவு மற்றும் சேமிப்பு</h2>
+                  <p class="selected-fencing-desc" data-i18n="solarCalcDesc">
+                    சூரிய சக்தி அமைப்பு, அரசு மானியம் (PM-KUSUM) மற்றும் மின்சார சேமிப்பைக் கணக்கிடுங்கள்.
+                  </p>
+                </div>
+              </div>
+
+              <form id="solar-form" novalidate>
+                <div class="form-group-block">
+                  <h3 class="form-block-title" data-i18n="solarInfoTitle">
+                    ☀️ 1. சூரிய மின் தகடு விவரங்கள்
+                  </h3>
+                  <div class="input-grid input-grid-3">
+                    <div class="field">
+                      <label for="sCapacityKw" data-i18n="sCapacityKwLabel">சூரிய அமைப்பு திறன் (kW)</label>
+                      <input type="number" id="sCapacityKw" min="0.1" step="any" inputmode="decimal" placeholder="5" />
+                    </div>
+                    <div class="field">
+                      <label for="sPanelWattage" data-i18n="sPanelWattageLabel">ஒரு தகடு திறன் (Watts)</label>
+                      <input type="number" id="sPanelWattage" min="1" step="any" inputmode="numeric" placeholder="500" />
+                    </div>
+                    <div class="field">
+                      <label for="sNumPanels" data-i18n="sNumPanelsLabel">தேவையான தகடுகள் எண்ணிக்கை</label>
+                      <input type="number" id="sNumPanels" min="1" step="1" inputmode="numeric" placeholder="10" />
+                    </div>
+                    <div class="field">
+                      <label for="sSunlightHours" data-i18n="sSunlightHoursLabel">தினசரி சராசரி சூரிய ஒளி (மணி)</label>
+                      <input type="number" id="sSunlightHours" min="0.5" max="24" step="any" inputmode="decimal" placeholder="5.5" />
+                    </div>
+                    <div class="field">
+                      <label for="sEfficiency" data-i18n="sEfficiencyLabel">தகடு செயல்திறன் (%)</label>
+                      <input type="number" id="sEfficiency" min="1" max="100" step="any" inputmode="decimal" placeholder="80" />
+                    </div>
+                    <div class="field">
+                      <label for="sDailyGenKwh" data-i18n="sDailyGenKwhLabel">தினசரி மின் உற்பத்தி (kWh)</label>
+                      <input type="number" id="sDailyGenKwh" min="0" step="any" readonly />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group-block">
+                  <h3 class="form-block-title" data-i18n="solarExpTitle">
+                    💸 2. உபகரணங்கள் மற்றும் நிறுவல் செலவுகள் (₹)
+                  </h3>
+                  <div class="input-grid input-grid-3">
+                    <div class="field">
+                      <label for="sPanelCost" data-i18n="sPanelCostLabel">சூரிய தகடுகள் செலவு (₹)</label>
+                      <input type="number" id="sPanelCost" min="0" step="any" inputmode="numeric" placeholder="125000" />
+                    </div>
+                    <div class="field">
+                      <label for="sInverterCost" data-i18n="sInverterCostLabel">இன்வெர்ட்டர் செலவு (₹)</label>
+                      <input type="number" id="sInverterCost" min="0" step="any" inputmode="numeric" placeholder="45000" />
+                    </div>
+                    <div class="field">
+                      <label for="sBatteryCost" data-i18n="sBatteryCostLabel">பேட்டரி செலவு (₹)</label>
+                      <input type="number" id="sBatteryCost" min="0" step="any" inputmode="numeric" placeholder="50000" />
+                    </div>
+                    <div class="field">
+                      <label for="sMountingCost" data-i18n="sMountingCostLabel">ஸ்டாண்ட் / கட்டமைப்பு செலவு (₹)</label>
+                      <input type="number" id="sMountingCost" min="0" step="any" inputmode="numeric" placeholder="20000" />
+                    </div>
+                    <div class="field">
+                      <label for="sWiringCost" data-i18n="sWiringCostLabel">வயரிங் &amp; உதிரிபாகங்கள் (₹)</label>
+                      <input type="number" id="sWiringCost" min="0" step="any" inputmode="numeric" placeholder="15000" />
+                    </div>
+                    <div class="field">
+                      <label for="sInstallCost" data-i18n="sInstallCostLabel">நிறுவல் &amp; கூலி செலவு (₹)</label>
+                      <input type="number" id="sInstallCost" min="0" step="any" inputmode="numeric" placeholder="20000" />
+                    </div>
+                    <div class="field">
+                      <label for="sTransportCost" data-i18n="sTransportCostLabel">போக்குவரத்து செலவு (₹)</label>
+                      <input type="number" id="sTransportCost" min="0" step="any" inputmode="numeric" placeholder="5000" />
+                    </div>
+                    <div class="field">
+                      <label for="sOtherCost" data-i18n="sOtherCostLabel">மற்ற செலவுகள் (₹)</label>
+                      <input type="number" id="sOtherCost" min="0" step="any" inputmode="numeric" placeholder="5000" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group-block">
+                  <h3 class="form-block-title" data-i18n="solarSubsidyTitle">
+                    🏛️ 3. அரசு மானிய விவரங்கள்
+                  </h3>
+                  <div class="input-grid input-grid-2">
+                    <div class="field">
+                      <label for="sSubsidyEligible" data-i18n="sSubsidyEligibleLabel">மானியத் தகுதி (Subsidy Eligibility)</label>
+                      <select id="sSubsidyEligible">
+                        <option value="yes" data-i18n="yesOption">ஆம் (Yes)</option>
+                        <option value="no" data-i18n="noOption">இல்லை (No)</option>
+                      </select>
+                    </div>
+                    <div class="field" id="sSubsidyPct-field">
+                      <label for="sSubsidyPct" data-i18n="sSubsidyPctLabel">மானிய சதவீதம் (%)</label>
+                      <input type="number" id="sSubsidyPct" min="0" max="100" step="any" inputmode="decimal" placeholder="40" />
+                    </div>
+                  </div>
+                </div>
+
+                <div id="solar-form-error" class="form-error" role="alert" hidden></div>
+
+                <div class="form-actions">
+                  <button type="button" id="solar-sample-btn" class="btn btn-secondary btn-large">
+                    <span aria-hidden="true">📋</span>
+                    <span data-i18n="loadSample">மாதிரி மதிப்புகள்</span>
+                  </button>
+                  <button type="button" id="solar-reset-btn" class="btn btn-outline btn-large">
+                    <span aria-hidden="true">🔄</span>
+                    <span data-i18n="resetBtn">மீட்டமை</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="solar-result-section" class="section result-section" aria-labelledby="solar-result-heading">
+          <div class="container">
+            <h2 id="solar-result-heading" class="section-title" data-i18n="solarResultTitle">
+              📊 சூரிய சக்தி கணக்கீடு &amp; சேமிப்பு முடிவுகள்
+            </h2>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="sTotalCostLabel">மொத்த சூரிய அமைப்பு செலவு</span>
+                <strong id="s-kpi-total" class="kpi-value">₹0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="sSubsidyAmtLabel">அரசு மானியத் தொகை</span>
+                <strong id="s-kpi-subsidy" class="kpi-value">₹0</strong>
+              </div>
+              <div class="kpi-card kpi-profit">
+                <span class="kpi-label" data-i18n="sFinalCostLabel">மானியத்திற்குப் பின் இறுதி செலவு</span>
+                <strong id="s-kpi-final" class="kpi-value">₹0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="sDailyProdLabel">தினசரி மின் உற்பத்தி</span>
+                <strong id="s-kpi-daily" class="kpi-value">0 kWh</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="sMonthlyProdLabel">மாதாந்திர மின் உற்பத்தி</span>
+                <strong id="s-kpi-monthly" class="kpi-value">0 kWh</strong>
+              </div>
+              <div class="kpi-card kpi-profit">
+                <span class="kpi-label" data-i18n="sAnnualSavingsLabel">ஆண்டு மின்சார சேமிப்பு</span>
+                <strong id="s-kpi-savings" class="kpi-value">₹0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" data-i18n="sPaybackLabel">முதலீடு திரும்பப் பெறும் காலம்</span>
+                <strong id="s-kpi-payback" class="kpi-value">0 yrs</strong>
+              </div>
+            </div>
+
+            <div class="card breakdown-card">
+              <h3 class="form-block-title" data-i18n="sBreakdownTitle">செலவு &amp; உற்பத்தி விவரம்</h3>
+              <div id="solar-breakdown-list" class="fencing-breakdown-grid"></div>
+              <p class="selected-fencing-desc" style="margin-top:0.85rem;" data-i18n="solarAssumptionNote">
+                * கணக்கீடு: சராசரி மின் கட்டணம் ₹7 / kWh எனக் கொண்டு மாதாந்திர மற்றும் ஆண்டு சேமிப்பு கணக்கிடப்படுகிறது.
+              </p>
+              <div class="form-actions no-print" style="margin-top:1rem;">
+                <button type="button" id="solar-pdf-btn" class="btn btn-primary">
+                  <span aria-hidden="true">📄</span>
+                  <span data-i18n="downloadPdfBtn">PDF அறிக்கை பதிவிறக்கு</span>
+                </button>
+                <button type="button" id="solar-print-btn" class="btn btn-secondary">
+                  <span aria-hidden="true">🖨️</span>
+                  <span data-i18n="printReportBtn">அறிக்கையை அச்சிடு</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <!-- 9. FOOTER -->
